@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Copilot · Lucía García-Moreno</title>
+  <meta name="description" content="AI agent built with n8n and Claude that answers every Google and TripAdvisor review for an 8-restaurant group, with one-tap human approval on Telegram." />
+  <meta property="og:title" content="Review Copilot · Lucía García-Moreno" />
+  <meta property="og:description" content="AI agent built with n8n and Claude that answers every Google and TripAdvisor review for an 8-restaurant group, with one-tap human approval on Telegram." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="projects">
+<div class="cursor"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Lucía García-Moreno</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects" data-anchor="projects" data-i18n="projects">Projects</a></li>
+      <li><a href="index.html#about"    data-anchor="about"    data-i18n="about">About</a></li>
+      <li><a href="index.html#contact"  data-anchor="contact"  data-i18n="contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══ ENGLISH ══════════════════════════════════════════════════ -->
+<div data-lang="en">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects" class="back-link">← Projects</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-progress">Deployed</span>
+        <span class="tag tag-dark">n8n</span><span class="tag tag-dark">Claude</span><span class="tag tag-dark">Apify</span><span class="tag tag-dark">Human-in-the-loop</span><span class="tag tag-dark">Structured output</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Review Copilot<br><em style="font-style:italic;">for an 8-restaurant group in Madrid</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:600px;line-height:1.75;font-weight:300;">
+        An AI agent that reads every new Google and TripAdvisor review across 8 restaurants, understands it, drafts a reply in the customer's language and asks the manager for approval on Telegram only when a review is negative or urgent.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar case-sidebar-pad">
+      <div class="case-meta-label">Client</div><div class="case-meta-val">Restaurant group, Madrid (8 venues)</div>
+      <div class="case-meta-label">Status</div><div class="case-meta-val">Deployed</div>
+      <div class="case-meta-label">My role</div><div class="case-meta-val">Use-case scoping, design, build and deployment</div>
+      <div class="case-meta-label">Built with</div><div class="case-meta-val">n8n · Claude · Apify · Google Sheets · Telegram</div>
+      <hr class="case-sidebar-rule">
+      <nav class="case-side-nav">
+        <a href="#problem">The problem</a>
+        <a href="#solution">The solution</a>
+        <a href="#how">How it works</a>
+        <a href="#human">Where a person steps in</a>
+        <a href="#stack">Stack</a>
+        <a href="#results">Results</a>
+        </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell"><div class="metric-cell-label">Coverage</div><div class="metric-cell-value">100%</div><div class="metric-cell-note">Of new reviews read, classified and drafted</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Response time</div><div class="metric-cell-value">&lt;6h</div><div class="metric-cell-note">From review posted to reply ready</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Time saved</div><div class="metric-cell-value">~3–4h</div><div class="metric-cell-note">Per week for the management team</div></div>
+        </div>
+      <p class="estimate-note">Estimated from the first weeks in production.</p>
+      <h2 id="problem">The problem</h2>
+      <p>Reviews on Google and TripAdvisor shape where people decide to eat, but nobody in a busy restaurant group has time to read them all, answer them well and spot the urgent ones in time.</p>
+      <div class="callout"><strong>In one sentence.</strong> Make sure every customer gets a good answer, fast and in their language, without adding work to the managers.</div>
+
+      <h2 id="solution">The solution</h2>
+      <p>An AI agent built in n8n that collects every new review across the 8 restaurants, analyses it with Claude, drafts a reply in the customer's language and logs everything in one place. Positive reviews flow through on their own; negative or urgent ones go to the manager on Telegram for a one-tap approval.</p>
+
+      <h2 id="how">How it works</h2>
+      <figure class="flow-figure">
+        <a href="images/review-copilot-flow.png" target="_blank" rel="noopener"><img src="images/review-copilot-flow.png" alt="n8n workflow of the Review Copilot in three phases: collect reviews, analyse with an AI agent, human approval and log" loading="lazy"></a>
+        <figcaption>The production workflow in n8n, in three phases (collect, analyse, approve and log). Click to enlarge.</figcaption>
+      </figure>
+      <ol class="steps-list">
+        <li><strong>Collect.</strong> Every 6 hours, n8n pulls the latest Google and TripAdvisor reviews of each restaurant through Apify.</li>
+        <li><strong>Deduplicate.</strong> Reviews from both sources are normalised into one format and compared with the log, so only new ones move on (max 25 per run to keep cost and quality under control).</li>
+        <li><strong>Analyse.</strong> A Claude agent returns a structured output for each review with sentiment, topic (food, service, waiting time, price, ambience…), urgency and language.</li>
+        <li><strong>Remember.</strong> The agent reads the review history of that restaurant as memory, so it notices repeated complaints and keeps replies consistent over time.</li>
+        <li><strong>Draft.</strong> It writes a reply in the customer's language and in the group's tone.</li>
+        <li><strong>Log.</strong> Every review, its analysis and its draft are logged in Google Sheets, the team's single source of truth.</li>
+        <li><strong>Escalate.</strong> Negative or urgent reviews that haven't been answered go straight to the manager on Telegram.</li>
+      </ol>
+
+      <h2 id="human">Where a person steps in</h2>
+      <p>The manager receives the review and the proposed reply on Telegram and approves it with one tap. Approved replies come back ready to copy and are marked as approved in the log; anything rejected is marked for a manual answer.</p>
+      <div class="callout"><strong>The rule.</strong> No negative review gets an answer without a human seeing it first. The agent saves the time; the manager keeps the judgement.</div>
+
+      <h2 id="stack">Stack</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Layer</th><th>What it does</th><th>Built with</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Orchestration</strong></td><td>Schedules runs, connects every step and handles the approval flow</td><td>n8n</td></tr>
+            <tr><td><strong>Data collection</strong></td><td>Scrapes Google Maps and TripAdvisor reviews for each venue</td><td>Apify</td></tr>
+            <tr><td><strong>AI agent</strong></td><td>Classifies sentiment, topic and urgency, and drafts replies</td><td>Claude, structured output parser</td></tr>
+            <tr><td><strong>Memory &amp; log</strong></td><td>Review history per restaurant and audit trail of every decision</td><td>Google Sheets</td></tr>
+            <tr><td><strong>Human approval</strong></td><td>Send-and-wait message with one-tap approval</td><td>Telegram</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="results">Results</h2>
+      <ul class="deliverables-grid">
+        <li>Every review read and classified within 6 hours</li>
+        <li>Reply drafted for 100% of reviews</li>
+        <li>Answers in the customer's language</li>
+        <li>100% of negative reviews checked by a person</li>
+        <li>~3–4 hours a week saved for managers</li>
+        <li>One log for all 8 restaurants</li>
+      </ul>
+
+      <div class="case-nav-footer">
+        <a href="index.html#projects" class="btn btn-outline-paper">← All projects</a>
+        <a href="bookbond-agent.html" class="btn btn-outline-paper">Next →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ESPAÑOL ══════════════════════════════════════════════════ -->
+<div data-lang="es" style="display:none">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects-es" class="back-link">← Proyectos</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-progress">Desplegado</span>
+        <span class="tag tag-dark">n8n</span><span class="tag tag-dark">Claude</span><span class="tag tag-dark">Apify</span><span class="tag tag-dark">Human-in-the-loop</span><span class="tag tag-dark">Salida estructurada</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Review Copilot<br><em style="font-style:italic;">para un grupo de 8 restaurantes en Madrid</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:600px;line-height:1.75;font-weight:300;">
+        Un agente de IA que lee cada reseña nueva de Google y TripAdvisor de 8 restaurantes, la entiende, redacta una respuesta en el idioma del cliente y pide aprobación al gerente por Telegram solo cuando la reseña es negativa o urgente.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar case-sidebar-pad">
+      <div class="case-meta-label">Cliente</div><div class="case-meta-val">Grupo de restauración, Madrid (8 locales)</div>
+      <div class="case-meta-label">Estado</div><div class="case-meta-val">Desplegado</div>
+      <div class="case-meta-label">Mi papel</div><div class="case-meta-val">Definición del caso de uso, diseño, construcción y despliegue</div>
+      <div class="case-meta-label">Construido con</div><div class="case-meta-val">n8n · Claude · Apify · Google Sheets · Telegram</div>
+      <hr class="case-sidebar-rule">
+      <nav class="case-side-nav">
+        <a href="#problem-es">El problema</a>
+        <a href="#solution-es">La solución</a>
+        <a href="#how-es">Cómo funciona</a>
+        <a href="#human-es">Dónde interviene una persona</a>
+        <a href="#stack-es">Stack</a>
+        <a href="#results-es">Resultados</a>
+        </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell"><div class="metric-cell-label">Cobertura</div><div class="metric-cell-value">100%</div><div class="metric-cell-note">De las reseñas nuevas leídas, clasificadas y con borrador</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Tiempo de respuesta</div><div class="metric-cell-value">&lt;6h</div><div class="metric-cell-note">Desde que se publica la reseña hasta tener la respuesta</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Tiempo ahorrado</div><div class="metric-cell-value">~3-4h</div><div class="metric-cell-note">A la semana para el equipo de gerencia</div></div>
+        </div>
+      <p class="estimate-note">Estimación de las primeras semanas en producción.</p>
+      <h2 id="problem-es">El problema</h2>
+      <p>Las reseñas de Google y TripAdvisor deciden dónde va a comer la gente, pero en un grupo de restaurantes con mucho trabajo nadie tiene tiempo de leerlas todas, contestarlas bien y detectar a tiempo las urgentes.</p>
+      <div class="callout"><strong>En una frase.</strong> Que cada cliente reciba una buena respuesta, rápido y en su idioma, sin añadir trabajo a los gerentes.</div>
+
+      <h2 id="solution-es">La solución</h2>
+      <p>Un agente de IA construido en n8n que recoge cada reseña nueva de los 8 restaurantes, la analiza con Claude, redacta una respuesta en el idioma del cliente y lo registra todo en un único sitio. Las reseñas positivas siguen su curso solas; las negativas o urgentes llegan al gerente por Telegram para que las apruebe con un toque.</p>
+
+      <h2 id="how-es">Cómo funciona</h2>
+      <figure class="flow-figure">
+        <a href="images/review-copilot-flow.png" target="_blank" rel="noopener"><img src="images/review-copilot-flow.png" alt="Flujo de n8n del Review Copilot en tres fases: recoger reseñas, analizar con un agente de IA, aprobación humana y registro" loading="lazy"></a>
+        <figcaption>El flujo en producción en n8n, en tres fases (recoger, analizar, aprobar y registrar). Haz clic para ampliar.</figcaption>
+      </figure>
+      <ol class="steps-list">
+        <li><strong>Recoger.</strong> Cada 6 horas, n8n trae las últimas reseñas de Google y TripAdvisor de cada restaurante con Apify.</li>
+        <li><strong>Deduplicar.</strong> Las reseñas de ambas fuentes se normalizan en un mismo formato y se comparan con el registro, para que solo avancen las nuevas (máximo 25 por ejecución para controlar coste y calidad).</li>
+        <li><strong>Analizar.</strong> Un agente de Claude devuelve una salida estructurada por reseña con sentimiento, tema (comida, servicio, espera, precio, ambiente…), urgencia e idioma.</li>
+        <li><strong>Recordar.</strong> El agente consulta como memoria el historial de reseñas de ese restaurante, así detecta quejas repetidas y mantiene las respuestas coherentes en el tiempo.</li>
+        <li><strong>Redactar.</strong> Escribe una respuesta en el idioma del cliente y con el tono del grupo.</li>
+        <li><strong>Registrar.</strong> Cada reseña, su análisis y su borrador quedan en Google Sheets, la fuente única de verdad del equipo.</li>
+        <li><strong>Escalar.</strong> Las reseñas negativas o urgentes sin responder van directas al gerente por Telegram.</li>
+      </ol>
+
+      <h2 id="human-es">Dónde interviene una persona</h2>
+      <p>El gerente recibe la reseña y la respuesta propuesta por Telegram y la aprueba con un toque. Las respuestas aprobadas le vuelven listas para copiar y quedan marcadas como aprobadas en el registro; las rechazadas se marcan para contestarlas a mano.</p>
+      <div class="callout"><strong>La regla.</strong> Ninguna reseña negativa recibe respuesta sin que una persona la vea antes. El agente ahorra el tiempo; el gerente mantiene el criterio.</div>
+
+      <h2 id="stack-es">Stack</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Capa</th><th>Qué hace</th><th>Construido con</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Orquestación</strong></td><td>Programa las ejecuciones, conecta todos los pasos y gestiona la aprobación</td><td>n8n</td></tr>
+            <tr><td><strong>Recogida de datos</strong></td><td>Extrae las reseñas de Google Maps y TripAdvisor de cada local</td><td>Apify</td></tr>
+            <tr><td><strong>Agente de IA</strong></td><td>Clasifica sentimiento, tema y urgencia, y redacta respuestas</td><td>Claude, parser de salida estructurada</td></tr>
+            <tr><td><strong>Memoria y registro</strong></td><td>Historial de reseñas por restaurante y trazabilidad de cada decisión</td><td>Google Sheets</td></tr>
+            <tr><td><strong>Aprobación humana</strong></td><td>Mensaje que espera respuesta, con aprobación de un toque</td><td>Telegram</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="results-es">Resultados</h2>
+      <ul class="deliverables-grid">
+        <li>Cada reseña leída y clasificada en menos de 6 horas</li>
+        <li>Borrador de respuesta para el 100% de reseñas</li>
+        <li>Respuestas en el idioma del cliente</li>
+        <li>100% de reseñas negativas revisadas por una persona</li>
+        <li>~3-4 horas a la semana ahorradas a gerencia</li>
+        <li>Un único registro para los 8 restaurantes</li>
+      </ul>
+
+      <div class="case-nav-footer">
+        <a href="index.html#projects-es" class="btn btn-outline-paper">← Todos los proyectos</a>
+        <a href="bookbond-agent.html" class="btn btn-outline-paper">Siguiente →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Lucía García-Moreno</span>
+    <div class="footer-links">
+      <a href="mailto:luciagarciamorenog@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</footer>
+<script src="animations.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

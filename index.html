@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucía García-Moreno · Building from zero, across business and technology</title>
+  <meta name="description" content="Lucía García-Moreno. Fulbright Scholar &amp; MBA. I build from zero, as close to the execution as to the strategy, across business, operations and technology." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lucía García-Moreno · Building from zero" />
+  <meta property="og:description" content="I build from zero, as close to the execution as to the strategy, across business, operations and technology. Projects, AI agents and CV." />
+  <meta property="og:url" content="https://luciagarciamorenog.github.io/" />
+  <meta property="og:image" content="https://luciagarciamorenog.github.io/images/review-copilot-flow.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+
+<div class="cursor"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Lucía García-Moreno</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects" data-anchor="projects" data-i18n="projects">Projects</a></li>
+      <li><a href="index.html#about"    data-anchor="about"    data-i18n="about">About</a></li>
+      <li><a href="index.html#contact"  data-anchor="contact"  data-i18n="contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div data-lang="en">
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="hero-eyebrow">Strategy &amp; Ops &nbsp;·&nbsp; Building from zero &nbsp;·&nbsp; AI-native</span>
+        <span class="hero-year">Portfolio · 2026</span>
+      </div>
+      <div class="hero-name">
+        <span class="hero-name-first">Lucía</span>
+        <span class="hero-name-last">García-Moreno.</span>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-copy">
+          <p class="hero-headline">I build from zero, as close to the execution as to the strategy, across <em>business, operations and technology.</em></p>
+          <p class="hero-tagline">Fulbright Scholar &amp; MBA with 5+ years across early-stage startups and strategy consulting. I've shaped C-suite decisions, translated business problems into technical decisions and founded my own venture. AI-native operator.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-cream">See my work &thinsp;→</a>
+          <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" class="btn btn-ghost-dark" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="agents-section" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Projects</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="agents">AI agents</button>
+          <button class="tab" data-filter="other">Other projects</button>
+        </div>
+      </div>
+      <div class="agent-grid">
+        <a href="review-copilot.html" class="agent-card" data-cat="agents">
+          <div class="agent-card-top"><span class="agent-card-kicker">AI agent · Restaurant group</span><span class="status status-progress">Deployed</span></div>
+          <div class="agent-card-title">Review Copilot</div>
+          <p class="agent-card-problem">Answers every Google and TripAdvisor review for 8 restaurants, in the customer's language, with one-tap approval for the sensitive ones.</p>
+          <div class="work-row-tags"><span class="tag">n8n</span><span class="tag">Claude</span><span class="tag">Apify</span><span class="tag">Human-in-the-loop</span></div>
+          <div class="agent-card-metric-v">100% of reviews answered in &lt;6h · ~3–4 h/week saved</div>
+          <span class="agent-card-cta">Read the case →</span>
+        </a>
+        <a href="bookbond-agent.html" class="agent-card" data-cat="agents">
+          <div class="agent-card-top"><span class="agent-card-kicker">AI agent · Bookbond</span><span class="status status-progress">In production</span></div>
+          <div class="agent-card-title">Bookbond Support Agent</div>
+          <p class="agent-card-problem">Support for my social network for readers. Answers from the app's guide, recommends books and hands off to me with a summary when needed.</p>
+          <div class="work-row-tags"><span class="tag">Tool use</span><span class="tag">Guardrails</span><span class="tag">Versioned logs</span><span class="tag">Lovable</span></div>
+          <div class="agent-card-metric-v">~70% resolved without a human · 0 invented answers in 40+ tests</div>
+          <span class="agent-card-cta">Read the case →</span>
+        </a>
+        <div class="agent-card card-static" data-cat="agents">
+          <div class="agent-card-top"><span class="agent-card-kicker">AI agent · Coworking group</span><span class="status status-early">Building now</span></div>
+          <div class="agent-card-title">Customer Service Agent</div>
+          <p class="agent-card-problem">Answers customer questions and handles simple requests for a group of coworking spaces.</p>
+          <div class="work-row-tags"><span class="tag">n8n</span></div>
+          
+          
+        </div>
+        <div class="agent-card agent-card-has-actions" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">AI system · Personal project</span><span class="status status-early">Live demo</span></div>
+          <a href="polarmap.html" class="agent-card-title agent-card-title-link">PolarMap</a>
+          <p class="agent-card-problem">An LLM pipeline that reads a day of Spanish news, finds the debates of the day on its own, and measures where each outlet stands and how hostile the coverage is.</p>
+          <div class="work-row-tags"><span class="tag">Python</span><span class="tag">Claude API</span><span class="tag">GDELT</span><span class="tag">Evaluation</span></div>
+          <div class="agent-card-metric-v">Updated daily · 95–97 % right debate · ρ = 0.89 across debates</div>
+          <div class="agent-card-actions">
+            <a href="https://luciagarciamorenog.github.io/polarmap/" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Live demo ↗</a>
+            <a href="https://github.com/luciagarciamorenog/polarmap" target="_blank" rel="noopener" class="btn btn-outline-paper btn-sm">GitHub ↗</a>
+            <a href="polarmap.html" class="agent-card-cta agent-card-cta-inline">Read the case →</a>
+          </div>
+        </div>
+        <a href="lpg-marketplace.html" class="agent-card" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">Venture · Founder</span><span class="status status-done">2023–2024</span></div>
+          <div class="agent-card-title">LPG Vehicle Marketplace</div>
+          <p class="agent-card-problem">Bought regular cars, converted them to LPG so they qualified for the ECO label, and sold them. Full P&amp;L ownership from zero.</p>
+          <div class="work-row-tags"><span class="tag">Founder</span><span class="tag">P&amp;L</span><span class="tag">Pricing</span><span class="tag">Sales</span></div>
+          <div class="agent-card-metric-v">10+ cars sold · 20% EBITDA</div>
+          <span class="agent-card-cta">Read the case →</span>
+        </a>
+        <a href="project-1.html" class="agent-card" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">Strategy · Coworking group</span><span class="status status-done">Completed</span></div>
+          <div class="agent-card-title">Booking Funnel Redesign</div>
+          <p class="agent-card-problem">UX audit and redesign of the trial-visit booking journey for a 9-centre coworking group, to lift completion and cut no-shows without extra marketing spend.</p>
+          <div class="work-row-tags"><span class="tag">Strategy</span><span class="tag">Operations</span><span class="tag">Conversion</span></div>
+          <div class="agent-card-metric-v">Pilot target +20–30% completion · no-shows &lt;10%</div>
+          <span class="agent-card-cta">Read the case →</span>
+        </a>
+        <a href="project-4.html" class="agent-card" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">Decision model · Family farm</span><span class="status status-early">In progress</span></div>
+          <div class="agent-card-title">Crop Mix Decision Tool</div>
+          <p class="agent-card-problem">Decides which crops to grow each season, balancing a fixed water allocation, land quality, yield risk and prices to maximise margin per cubic metre of water.</p>
+          <div class="work-row-tags"><span class="tag">Decision model</span><span class="tag">Pricing</span><span class="tag">Google Sheets</span></div>
+          <div class="agent-card-metric-v">Key metric · net margin per m³ of water</div>
+          <span class="agent-card-cta">Read the case →</span>
+        </a>
+      </div>
+      <div class="clients">
+        <div class="clients-label">Businesses I've built for</div>
+        <div class="clients-row">
+          <img src="images/clients/lalala.png" alt="Grupo Lalala">
+          <img src="images/clients/la-fabrica.png" alt="La Fábrica Coworking">
+          <img src="images/clients/finca-santa-catalina.png" alt="Finca Santa Catalina">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-section" id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <p class="about-lede">I'm as close to technology as I am to people. I enjoy understanding very different areas of a business, building bridges between technical and non-technical teams, and staying until things work.</p>
+      <div class="sub-eyebrow">How I work</div>
+      <div class="steps-grid steps-5">
+        <div class="step"><div class="step-num">01</div><div class="step-title">I take the initiative</div><p>If I see something that could work better, I usually start building it.</p></div>
+        <div class="step"><div class="step-num">02</div><div class="step-title">I bring people together</div><p>I try to make business and technical teams understand each other and move in the same direction.</p></div>
+        <div class="step"><div class="step-num">03</div><div class="step-title">I turn what repeats into systems</div><p>I'd rather spend an afternoon building a process than repeat a task every week.</p></div>
+        <div class="step"><div class="step-num">04</div><div class="step-title">I'm honest and demanding</div><p>With the work and with myself. I'd rather say things clearly than make them sound good.</p></div>
+        <div class="step"><div class="step-num">05</div><div class="step-title">I keep learning</div><p>When something doesn't go well, I look at why and change how I work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="life-strip">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:32px;">Beyond work</h2>
+      <div class="b4">
+          <figure class="b4-card"><div class="b4-photo"><img src="images/paragliding-crop.jpg" alt="Adventures" loading="lazy"></div><div class="b4-title">Adventures</div><div class="b4-sub">25+ countries, 4 continents</div></figure>
+          <figure class="b4-card"><div class="b4-photo"><img src="images/football.jpg" alt="Sports" loading="lazy"></div><div class="b4-title">Sports</div><div class="b4-sub">Federated football &amp; tennis, 5+ years</div></figure>
+          <figure class="b4-card"><div class="b4-photo"><img src="images/writing.jpg" alt="Writing" loading="lazy"></div><div class="b4-title">Writing</div><div class="b4-sub">My first poetry book, coming soon</div></figure>
+          <figure class="b4-card"><div class="b4-photo"><img src="images/giving-back.jpg" alt="Giving back" loading="lazy"></div><div class="b4-title">Giving back</div><div class="b4-sub">…but receiving even more</div></figure>
+      </div>
+      <blockquote class="life-quote"><p>“The meaning of life is to find your gift. The purpose of life is to give it away.”</p></blockquote>
+      
+    </div>
+  </section>
+
+  <section class="contact-page" id="contact" style="min-height:auto;">
+    <div class="container">
+      <h2 class="contact-heading">Let's<br><em>build.</em></h2>
+      <div class="contact-links" style="max-width:560px;">
+        <a href="mailto:luciagarciamorenog@gmail.com" class="contact-link-item"><div><div class="contact-link-label">Email</div><div class="contact-link-value">luciagarciamorenog@gmail.com</div></div><span class="contact-link-arrow">↗</span></a>
+        <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener" class="contact-link-item"><div><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">linkedin.com/in/luciagmg</div></div><span class="contact-link-arrow">↗</span></a>
+        <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener" class="contact-link-item"><div><div class="contact-link-label">CV</div><div class="contact-link-value">Download PDF</div></div><span class="contact-link-arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<div data-lang="es" style="display:none">
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="hero-eyebrow">Strategy &amp; Ops &nbsp;·&nbsp; Construir desde cero &nbsp;·&nbsp; AI-native</span>
+        <span class="hero-year">Portfolio · 2026</span>
+      </div>
+      <div class="hero-name">
+        <span class="hero-name-first">Lucía</span>
+        <span class="hero-name-last">García-Moreno.</span>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-copy">
+          <p class="hero-headline">Construyo desde cero, tan cerca de la ejecución como de la estrategia, entre <em>negocio, operaciones y tecnología.</em></p>
+          <p class="hero-tagline">Fulbright Scholar y MBA, con más de 5 años en startups early-stage y consultoría estratégica. He influido en decisiones de comités de dirección, he traducido problemas de negocio en decisiones técnicas y he fundado mi propia empresa. AI-native operator.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects-es" class="btn btn-cream">Ver proyectos &thinsp;→</a>
+          <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" class="btn btn-ghost-dark" target="_blank" rel="noopener">Descargar CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="agents-section" id="projects-es">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Proyectos</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="all">Todos</button>
+          <button class="tab" data-filter="agents">Agentes de IA</button>
+          <button class="tab" data-filter="other">Otros proyectos</button>
+        </div>
+      </div>
+      <div class="agent-grid">
+        <a href="review-copilot.html" class="agent-card" data-cat="agents">
+          <div class="agent-card-top"><span class="agent-card-kicker">Agente de IA · Grupo de restauración</span><span class="status status-progress">Desplegado</span></div>
+          <div class="agent-card-title">Review Copilot</div>
+          <p class="agent-card-problem">Responde a todas las reseñas de Google y TripAdvisor de 8 restaurantes, en el idioma del cliente, con aprobación de un toque para las delicadas.</p>
+          <div class="work-row-tags"><span class="tag">n8n</span><span class="tag">Claude</span><span class="tag">Apify</span><span class="tag">Human-in-the-loop</span></div>
+          <div class="agent-card-metric-v">100% de reseñas respondidas en &lt;6h · ~3-4 h/semana ahorradas</div>
+          <span class="agent-card-cta">Ver el caso →</span>
+        </a>
+        <a href="bookbond-agent.html" class="agent-card" data-cat="agents">
+          <div class="agent-card-top"><span class="agent-card-kicker">Agente de IA · Bookbond</span><span class="status status-progress">En producción</span></div>
+          <div class="agent-card-title">Agente de soporte de Bookbond</div>
+          <p class="agent-card-problem">Soporte para mi red social de lectores. Responde a partir de la guía de la app, recomienda libros y me pasa el caso con un resumen cuando hace falta.</p>
+          <div class="work-row-tags"><span class="tag">Herramientas</span><span class="tag">Guardrails</span><span class="tag">Logs versionados</span><span class="tag">Lovable</span></div>
+          <div class="agent-card-metric-v">~70% resuelto sin una persona · 0 respuestas inventadas en 40+ pruebas</div>
+          <span class="agent-card-cta">Ver el caso →</span>
+        </a>
+        <div class="agent-card card-static" data-cat="agents">
+          <div class="agent-card-top"><span class="agent-card-kicker">Agente de IA · Grupo de coworking</span><span class="status status-early">En construcción</span></div>
+          <div class="agent-card-title">Agente de atención al cliente</div>
+          <p class="agent-card-problem">Responde las preguntas de los clientes y resuelve gestiones sencillas para un grupo de espacios de coworking.</p>
+          <div class="work-row-tags"><span class="tag">n8n</span></div>
+          
+          
+        </div>
+        <div class="agent-card agent-card-has-actions" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">Sistema de IA · Proyecto personal</span><span class="status status-early">Demo en vivo</span></div>
+          <a href="polarmap.html" class="agent-card-title agent-card-title-link">PolarMap</a>
+          <p class="agent-card-problem">Un pipeline con LLM que lee un día de noticias españolas, descubre solo los debates del día y mide dónde se sitúa cada medio y cuánta hostilidad hay en la cobertura.</p>
+          <div class="work-row-tags"><span class="tag">Python</span><span class="tag">API de Claude</span><span class="tag">GDELT</span><span class="tag">Evaluación</span></div>
+          <div class="agent-card-metric-v">Se actualiza a diario · 95–97 % debate correcto · ρ = 0,89 entre debates</div>
+          <div class="agent-card-actions">
+            <a href="https://luciagarciamorenog.github.io/polarmap/?lang=es" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Demo en vivo ↗</a>
+            <a href="https://github.com/luciagarciamorenog/polarmap" target="_blank" rel="noopener" class="btn btn-outline-paper btn-sm">GitHub ↗</a>
+            <a href="polarmap.html" class="agent-card-cta agent-card-cta-inline">Ver el caso →</a>
+          </div>
+        </div>
+        <a href="lpg-marketplace.html" class="agent-card" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">Negocio · Fundadora</span><span class="status status-done">2023–2024</span></div>
+          <div class="agent-card-title">Marketplace de vehículos GLP</div>
+          <p class="agent-card-problem">Compraba coches convencionales, los transformaba a GLP para que obtuvieran la etiqueta ECO y los vendía. Responsable de toda la cuenta de resultados desde cero.</p>
+          <div class="work-row-tags"><span class="tag">Fundadora</span><span class="tag">P&amp;L</span><span class="tag">Precio</span><span class="tag">Ventas</span></div>
+          <div class="agent-card-metric-v">10+ coches vendidos · 20% EBITDA</div>
+          <span class="agent-card-cta">Ver el caso →</span>
+        </a>
+        <a href="project-1.html" class="agent-card" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">Estrategia · Grupo de coworking</span><span class="status status-done">Completado</span></div>
+          <div class="agent-card-title">Rediseño del funnel de reservas</div>
+          <p class="agent-card-problem">Auditoría y rediseño del proceso de reserva de visitas de prueba para un grupo de coworking con 9 centros, para subir el completado y reducir los no-shows sin más inversión en marketing.</p>
+          <div class="work-row-tags"><span class="tag">Estrategia</span><span class="tag">Operaciones</span><span class="tag">Conversión</span></div>
+          <div class="agent-card-metric-v">Objetivo del piloto +20-30% de completado · no-shows &lt;10%</div>
+          <span class="agent-card-cta">Ver el caso →</span>
+        </a>
+        <a href="project-4.html" class="agent-card" data-cat="other">
+          <div class="agent-card-top"><span class="agent-card-kicker">Modelo de decisión · Finca familiar</span><span class="status status-early">En curso</span></div>
+          <div class="agent-card-title">Herramienta de decisión de cultivos</div>
+          <p class="agent-card-problem">Decide qué cultivar cada temporada, equilibrando una dotación de agua fija, la calidad del terreno, el riesgo de rendimiento y los precios para maximizar el margen por metro cúbico de agua.</p>
+          <div class="work-row-tags"><span class="tag">Modelo de decisión</span><span class="tag">Precios</span><span class="tag">Google Sheets</span></div>
+          <div class="agent-card-metric-v">Métrica clave · margen neto por m³ de agua</div>
+          <span class="agent-card-cta">Ver el caso →</span>
+        </a>
+      </div>
+      <div class="clients">
+        <div class="clients-label">Empresas para las que he construido</div>
+        <div class="clients-row">
+          <img src="images/clients/lalala.png" alt="Grupo Lalala">
+          <img src="images/clients/la-fabrica.png" alt="La Fábrica Coworking">
+          <img src="images/clients/finca-santa-catalina.png" alt="Finca Santa Catalina">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-section" id="about-es">
+    <div class="container">
+      <h2 class="section-title">Sobre mí</h2>
+      <p class="about-lede">Estoy tan cerca de la tecnología como de las personas. Disfruto entendiendo áreas de negocio muy distintas, tendiendo puentes entre equipos técnicos y no técnicos, y quedándome hasta que las cosas funcionan.</p>
+      <div class="sub-eyebrow">Cómo trabajo</div>
+      <div class="steps-grid steps-5">
+        <div class="step"><div class="step-num">01</div><div class="step-title">Tomo la iniciativa</div><p>Si veo algo que podría funcionar mejor, suelo empezar a construirlo.</p></div>
+        <div class="step"><div class="step-num">02</div><div class="step-title">Uno a las personas</div><p>Intento que los equipos de negocio y técnicos se entiendan y vayan en la misma dirección.</p></div>
+        <div class="step"><div class="step-num">03</div><div class="step-title">Convierto lo repetitivo en sistemas</div><p>Prefiero dedicar una tarde a montar un proceso que repetir una tarea cada semana.</p></div>
+        <div class="step"><div class="step-num">04</div><div class="step-title">Soy honesta y exigente</div><p>Con el trabajo y conmigo misma. Prefiero decir las cosas claras que hacerlas sonar bien.</p></div>
+        <div class="step"><div class="step-num">05</div><div class="step-title">Sigo aprendiendo</div><p>Cuando algo no sale bien, miro por qué y cambio mi forma de trabajar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="life-strip">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:32px;">Fuera del trabajo</h2>
+      <div class="b4">
+          <figure class="b4-card"><div class="b4-photo"><img src="images/paragliding-crop.jpg" alt="Aventuras" loading="lazy"></div><div class="b4-title">Aventuras</div><div class="b4-sub">Más de 25 países, 4 continentes</div></figure>
+          <figure class="b4-card"><div class="b4-photo"><img src="images/football.jpg" alt="Deporte" loading="lazy"></div><div class="b4-title">Deporte</div><div class="b4-sub">Fútbol y tenis federados, más de 5 años</div></figure>
+          <figure class="b4-card"><div class="b4-photo"><img src="images/writing.jpg" alt="Escritura" loading="lazy"></div><div class="b4-title">Escritura</div><div class="b4-sub">Mi primer libro de poesía, muy pronto</div></figure>
+          <figure class="b4-card"><div class="b4-photo"><img src="images/giving-back.jpg" alt="Voluntariado" loading="lazy"></div><div class="b4-title">Voluntariado</div><div class="b4-sub">Doy, pero recibo aún más</div></figure>
+      </div>
+      <blockquote class="life-quote"><p>“El sentido de la vida es encontrar tu don. El propósito de la vida es regalarlo.”</p></blockquote>
+      
+    </div>
+  </section>
+
+  <section class="contact-page" id="contact-es" style="min-height:auto;">
+    <div class="container">
+      <h2 class="contact-heading">Construyamos<br><em>algo.</em></h2>
+      <div class="contact-links" style="max-width:560px;">
+        <a href="mailto:luciagarciamorenog@gmail.com" class="contact-link-item"><div><div class="contact-link-label">Email</div><div class="contact-link-value">luciagarciamorenog@gmail.com</div></div><span class="contact-link-arrow">↗</span></a>
+        <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener" class="contact-link-item"><div><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">linkedin.com/in/luciagmg</div></div><span class="contact-link-arrow">↗</span></a>
+        <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener" class="contact-link-item"><div><div class="contact-link-label">CV</div><div class="contact-link-value">Descargar PDF</div></div><span class="contact-link-arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Lucía García-Moreno</span>
+    <div class="footer-links">
+      <a href="mailto:luciagarciamorenog@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</footer>
+<script src="animations.js"></script>
+<script src="lang.js"></script>
+<script>
+document.querySelectorAll('.tabs').forEach(function(tabs){
+  var grid=tabs.closest('section').querySelector('.agent-grid');
+  tabs.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+      var f=b.dataset.filter;
+      grid.querySelectorAll('[data-cat]').forEach(function(c){c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});
+    });
+  });
+});
+</script>
+</body>
+</html>

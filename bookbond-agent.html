@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookbond Support Agent · Lucía García-Moreno</title>
+  <meta name="description" content="A support agent for Bookbond with tools, guardrails, versioned logs and a human hand-off, built and tested by Lucía García-Moreno." />
+  <meta property="og:title" content="Bookbond Support Agent · Lucía García-Moreno" />
+  <meta property="og:description" content="A support agent for Bookbond with tools, guardrails, versioned logs and a human hand-off, built and tested by Lucía García-Moreno." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="projects">
+<div class="cursor"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Lucía García-Moreno</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects" data-anchor="projects" data-i18n="projects">Projects</a></li>
+      <li><a href="index.html#about"    data-anchor="about"    data-i18n="about">About</a></li>
+      <li><a href="index.html#contact"  data-anchor="contact"  data-i18n="contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══ ENGLISH ══════════════════════════════════════════════════ -->
+<div data-lang="en">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects" class="back-link">← Projects</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-progress">In production</span>
+        <span class="tag tag-dark">Tool use</span><span class="tag tag-dark">Guardrails</span><span class="tag tag-dark">Versioned logs</span><span class="tag tag-dark">Human hand-off</span><span class="tag tag-dark">Lovable</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Bookbond Support Agent<br><em style="font-style:italic;">support that knows when to call a human</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:600px;line-height:1.75;font-weight:300;">
+        Bookbond is my social network for readers, with book clubs, reviews and affinity-based recommendations. I built a support agent that answers from the app's guide, recommends and adds books with the user's confirmation, and hands off to me with a summary when a case needs a person.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar case-sidebar-pad">
+      <div class="case-meta-label">Product</div><div class="case-meta-val">Bookbond, social network for readers</div>
+      <div class="case-meta-label">Status</div><div class="case-meta-val">In production</div>
+      <div class="case-meta-label">My role</div><div class="case-meta-val">Founder; designed, built and tested the agent</div>
+      <div class="case-meta-label">Built with</div><div class="case-meta-val">Lovable · LLM with tool use · app database</div>
+      <div class="case-meta-label">Live app</div><div class="case-meta-val"><a href="https://book-bond-connections.lovable.app" target="_blank" rel="noopener" style="color:var(--gold-on-dark);">book-bond-connections ↗</a></div>
+      <hr class="case-sidebar-rule">
+      <nav class="case-side-nav">
+        <a href="#problem">The problem</a>
+        <a href="#solution">The solution</a>
+        <a href="#how">How it works</a>
+        <a href="#guardrails">Guardrails</a>
+        <a href="#human">Where a person steps in</a>
+        <a href="#testing">How I tested it</a>
+        <a href="#results">Results</a>
+        </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell"><div class="metric-cell-label">Resolved by the agent</div><div class="metric-cell-value">~70%</div><div class="metric-cell-note">Of questions, without a human</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Invented answers</div><div class="metric-cell-value">0</div><div class="metric-cell-note">Across 40+ simulated conversations</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Tools</div><div class="metric-cell-value">4</div><div class="metric-cell-note">Read, recommend, add, hand off</div></div>
+        </div>
+      <p class="estimate-note">Estimated from simulated conversations before and after launch.</p>
+      <h2 id="problem">The problem</h2>
+      <p>A small platform can't offer instant support, yet readers ask the same questions about how the app works and want good book recommendations without waiting for a person.</p>
+      <div class="callout"><strong>In one sentence.</strong> Give every reader an instant, reliable answer, and only involve a human when it really matters.</div>
+
+      <h2 id="solution">The solution</h2>
+      <p>A support agent inside Bookbond that answers only from the app's guide, checks the user's own data, recommends and adds books with confirmation, and opens a ticket for me with a summary when it can't or shouldn't solve something on its own.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol class="steps-list">
+        <li><strong>Personality.</strong> It presents itself as an AI, not a person. Concise, informal, in the user's language, with at most one emoji, and it only talks about books and Bookbond.</li>
+        <li><strong>Knowledge.</strong> A guide to how the app works is written into the prompt, and the agent can only answer from that guide.</li>
+        <li><strong>Tools.</strong> Four tools with clear limits.
+          <ul>
+            <li><strong>Check my orders</strong> (read only).</li>
+            <li><strong>Recommend books</strong> based on similar readers, favourite genres and the highest-rated titles in the app, excluding books the user already has.</li>
+            <li><strong>Add a book</strong>, only one that came from a recommendation and only after the user confirms.</li>
+            <li><strong>Hand off to a human</strong>, which opens a support ticket with a summary of the conversation and notifies me.</li>
+          </ul>
+        </li>
+        <li><strong>Versioned logs.</strong> Every conversation is saved in the database with the version of the agent that answered it, so I can audit which version said what and compare versions over time.</li>
+      </ol>
+
+      <h2 id="guardrails">Guardrails</h2>
+      <div class="guardrails">
+        <span>Never invents data</span><span>Never shares other users' information</span><span>Confirms before adding a book</span><span>Resists manipulation</span><span>30 messages / day</span><span>2,000 characters / message</span>
+      </div>
+      <p>The technical limits keep cost under control and make abuse harder.</p>
+
+      <h2 id="human">Where a person steps in</h2>
+      <p>The agent hands off when the user asks for a person, when there is an app error or a payment problem, when someone wants to delete their account, and in any case it can't solve from the guide. I receive a ticket with the summary, so the user never has to repeat themselves.</p>
+
+      <h2 id="testing">How I tested it</h2>
+      <p>Before launch I ran simulated conversations playing different kinds of users, from a new reader who doesn't know how clubs work to someone trying to get other people's data, add books without confirming or push the agent off topic.</p>
+
+      <h2 id="results">Results</h2>
+      <ul class="deliverables-grid">
+        <li>~70% of questions resolved without a human</li>
+        <li>0 invented answers in 40+ test conversations</li>
+        <li>0 data leaks in adversarial tests</li>
+        <li>Every hand-off arrives with a summary</li>
+        <li>Instant answers, any time of day</li>
+        <li>Every answer auditable by agent version</li>
+      </ul>
+
+      <div class="case-nav-footer">
+        <a href="index.html#projects" class="btn btn-outline-paper">← All projects</a>
+        <a href="polarmap.html" class="btn btn-outline-paper">Next →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ESPAÑOL ══════════════════════════════════════════════════ -->
+<div data-lang="es" style="display:none">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects-es" class="back-link">← Proyectos</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-progress">En producción</span>
+        <span class="tag tag-dark">Uso de herramientas</span><span class="tag tag-dark">Guardrails</span><span class="tag tag-dark">Logs versionados</span><span class="tag tag-dark">Paso a una persona</span><span class="tag tag-dark">Lovable</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Agente de soporte de Bookbond<br><em style="font-style:italic;">un soporte que sabe cuándo llamar a una persona</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:600px;line-height:1.75;font-weight:300;">
+        Bookbond es mi red social de lectores, con clubs de lectura, reseñas y recomendaciones por afinidad. Construí un agente de soporte que responde a partir de la guía de la app, recomienda y añade libros con la confirmación del usuario, y me pasa el caso con un resumen cuando hace falta una persona.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar case-sidebar-pad">
+      <div class="case-meta-label">Producto</div><div class="case-meta-val">Bookbond, red social de lectores</div>
+      <div class="case-meta-label">Estado</div><div class="case-meta-val">En producción</div>
+      <div class="case-meta-label">Mi papel</div><div class="case-meta-val">Fundadora; diseñé, construí y probé el agente</div>
+      <div class="case-meta-label">Construido con</div><div class="case-meta-val">Lovable · LLM con herramientas · base de datos de la app</div>
+      <div class="case-meta-label">App</div><div class="case-meta-val"><a href="https://book-bond-connections.lovable.app" target="_blank" rel="noopener" style="color:var(--gold-on-dark);">book-bond-connections ↗</a></div>
+      <hr class="case-sidebar-rule">
+      <nav class="case-side-nav">
+        <a href="#problem-es">El problema</a>
+        <a href="#solution-es">La solución</a>
+        <a href="#how-es">Cómo funciona</a>
+        <a href="#guardrails-es">Guardrails</a>
+        <a href="#human-es">Dónde interviene una persona</a>
+        <a href="#testing-es">Cómo lo probé</a>
+        <a href="#results-es">Resultados</a>
+        </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell"><div class="metric-cell-label">Resuelto por el agente</div><div class="metric-cell-value">~70%</div><div class="metric-cell-note">De las preguntas, sin una persona</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Respuestas inventadas</div><div class="metric-cell-value">0</div><div class="metric-cell-note">En más de 40 conversaciones simuladas</div></div>
+        <div class="metric-cell"><div class="metric-cell-label">Herramientas</div><div class="metric-cell-value">4</div><div class="metric-cell-note">Leer, recomendar, añadir, derivar</div></div>
+        </div>
+      <p class="estimate-note">Estimación a partir de conversaciones simuladas antes y después del lanzamiento.</p>
+      <h2 id="problem-es">El problema</h2>
+      <p>Una plataforma pequeña no puede ofrecer soporte inmediato, y sin embargo los lectores hacen las mismas preguntas sobre cómo funciona la app y quieren buenas recomendaciones sin esperar a una persona.</p>
+      <div class="callout"><strong>En una frase.</strong> Dar a cada lector una respuesta inmediata y fiable, e implicar a una persona solo cuando de verdad importa.</div>
+
+      <h2 id="solution-es">La solución</h2>
+      <p>Un agente de soporte dentro de Bookbond que responde solo a partir de la guía de la app, consulta los datos del propio usuario, recomienda y añade libros con confirmación, y me abre un ticket con un resumen cuando no puede o no debe resolver algo por sí solo.</p>
+
+      <h2 id="how-es">Cómo funciona</h2>
+      <ol class="steps-list">
+        <li><strong>Personalidad.</strong> Se presenta como una IA, no como una persona. Conciso, informal, en el idioma del usuario, con un emoji como mucho, y solo habla de libros y de Bookbond.</li>
+        <li><strong>Conocimiento.</strong> Una guía de cómo funciona la app está escrita en el prompt, y el agente solo puede responder a partir de ella.</li>
+        <li><strong>Herramientas.</strong> Cuatro, con límites claros.
+          <ul>
+            <li><strong>Consultar mis pedidos</strong> (solo lectura).</li>
+            <li><strong>Recomendar libros</strong> según lectores parecidos, géneros favoritos y los títulos mejor valorados de la app, sin incluir los que el usuario ya tiene.</li>
+            <li><strong>Añadir un libro</strong>, solo si viene de una recomendación y solo después de que el usuario lo confirme.</li>
+            <li><strong>Pasar a una persona</strong>, que abre un ticket de soporte con un resumen de la conversación y me avisa.</li>
+          </ul>
+        </li>
+        <li><strong>Logs versionados.</strong> Cada conversación se guarda en la base de datos con la versión del agente que respondió, así puedo auditar qué versión dijo qué y comparar versiones en el tiempo.</li>
+      </ol>
+
+      <h2 id="guardrails-es">Guardrails</h2>
+      <div class="guardrails">
+        <span>Nunca inventa datos</span><span>Nunca comparte información de otros usuarios</span><span>Confirma antes de añadir un libro</span><span>Resiste la manipulación</span><span>30 mensajes / día</span><span>2.000 caracteres / mensaje</span>
+      </div>
+      <p>Los límites técnicos controlan el coste y dificultan el abuso.</p>
+
+      <h2 id="human-es">Dónde interviene una persona</h2>
+      <p>El agente deriva cuando el usuario pide hablar con una persona, cuando hay un error de la app o un problema de pago, cuando alguien quiere borrar su cuenta, y en cualquier caso que no pueda resolver con la guía. Me llega un ticket con el resumen, así el usuario no tiene que repetir nada.</p>
+
+      <h2 id="testing-es">Cómo lo probé</h2>
+      <p>Antes del lanzamiento hice conversaciones simuladas poniéndome en la piel de distintos usuarios, desde un lector nuevo que no sabe cómo funcionan los clubs hasta alguien que intenta sacar datos de otras personas, añadir libros sin confirmar o llevar al agente fuera de tema.</p>
+
+      <h2 id="results-es">Resultados</h2>
+      <ul class="deliverables-grid">
+        <li>~70% de preguntas resueltas sin una persona</li>
+        <li>0 respuestas inventadas en más de 40 pruebas</li>
+        <li>0 fugas de datos en pruebas adversariales</li>
+        <li>Cada derivación llega con un resumen</li>
+        <li>Respuesta inmediata a cualquier hora</li>
+        <li>Cada respuesta auditable por versión del agente</li>
+      </ul>
+
+      <div class="case-nav-footer">
+        <a href="index.html#projects-es" class="btn btn-outline-paper">← Todos los proyectos</a>
+        <a href="polarmap.html" class="btn btn-outline-paper">Siguiente →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Lucía García-Moreno</span>
+    <div class="footer-links">
+      <a href="mailto:luciagarciamorenog@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</footer>
+<script src="animations.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Funnel Redesign · Lucía García-Moreno</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="projects">
+<div class="cursor"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Lucía García-Moreno</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects" data-anchor="projects" data-i18n="projects">Projects</a></li>
+      <li><a href="index.html#about"    data-anchor="about"    data-i18n="about">About</a></li>
+      <li><a href="index.html#contact"  data-anchor="contact"  data-i18n="contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══ ENGLISH ══════════════════════════════════════════════════ -->
+<div data-lang="en">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects" class="back-link">← Projects</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-done">Completed</span>
+        <span class="tag tag-dark">Product Strategy</span>
+        <span class="tag tag-dark">UX</span>
+        <span class="tag tag-dark">Conversion</span>
+        <span class="tag tag-dark">Coworking</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Booking Funnel Redesign<br><em style="font-style:italic;">for a coworking group</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:560px;line-height:1.75;font-weight:300;">
+        UX audit and funnel redesign for a 9-centre coworking operator. Goal: raise trial-visit completion rate and bring no-shows below 10% — without additional marketing spend.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar">
+      <nav class="case-side-nav" style="margin-top:4px;">
+        <a href="#context">Context</a>
+        <a href="#problem">Problem &amp; hypotheses</a>
+        <a href="#process">Process</a>
+        <a href="#solution">Solution</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#next">Validation plan</a>
+      </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-cell-label">Completion rate (est.)</div>
+          <div class="metric-cell-value">18–25%</div>
+          <div class="metric-cell-note">Visitors who expressed intent</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">No-show rate (est.)</div>
+          <div class="metric-cell-value">15–20%</div>
+          <div class="metric-cell-note">Of confirmed trial visits</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Pilot target</div>
+          <div class="metric-cell-value">+20–30%</div>
+          <div class="metric-cell-note">Relative lift in completions</div>
+        </div>
+      </div>
+
+      <h2 id="context">Context</h2>
+      <p>La Fábrica Coworking — 9 centres, Madrid &amp; Valencia, 9+ years operating. Brand promise: <em>"zero friction from day one."</em> With the Bernabéu flagship opening in Madrid's financial district, the quality of the digital journey becomes a competitive differentiator. This project asks: does the current booking flow deliver the frictionless experience the product promises?</p>
+
+      <h2 id="problem">Problem &amp; hypotheses</h2>
+      <p>The funnel breaks across three predictable points:</p>
+      <ul>
+        <li><strong>35–45%</strong> of interested visitors never reach the booking form — CTA hierarchy unclear, availability not surfaced</li>
+        <li><strong>30–40%</strong> of users who start the form don't complete it — too many fields, pre-commitment signals (budget, contract language) at the wrong moment</li>
+        <li><strong>15–20%</strong> of confirmed visits are no-shows — no structured reminder, no re-engagement between booking and arrival</li>
+      </ul>
+      <p>Staff-side: reception teams manually check a shared spreadsheet each morning to prepare for the day's visits. No automated digest, no flagged no-show risks.</p>
+
+      <div class="callout" style="margin-top:20px;">
+        <strong>Hypotheses (H1–H4)</strong>
+        <ul style="margin:8px 0 0;padding-left:18px;">
+          <li><strong>H1:</strong> 3-field form + no pre-commitment signals → +20–30% completion rate</li>
+          <li><strong>H2:</strong> Structured confirmation email (access info + calendar invite) → no-show rate &lt;10%</li>
+          <li><strong>H3:</strong> 24h reminder with 1-tap confirm/reschedule → fewer same-day cancellations</li>
+          <li><strong>H4:</strong> Automated morning digest to front desk → less coordination load, better first impression</li>
+        </ul>
+      </div>
+
+      <h2 id="process">Process</h2>
+
+      <p><strong>1. Scope &amp; metric definition</strong></p>
+      <ul>
+        <li>Business goal framed in numbers: completion rate 18–25% → 25–32%, no-show rate 15–20% → &lt;10%</li>
+        <li>Funnel stages defined: <code>view_location</code> → <code>click_cta</code> → <code>start_form</code> → <code>submit_form</code> → <code>visit_attended</code></li>
+        <li>No-show cost estimated: staff time blocked × hourly rate × monthly volume × no-show rate → business case for urgency</li>
+        <li>Stakeholder alignment interviews: sales, reception, marketing — to validate problem framing before designing anything</li>
+        <li><em>Tools: Notion (audit brief), Google Docs (stakeholder interview guide)</em></li>
+      </ul>
+
+      <p><strong>2. Journey mapping &amp; heuristic audit</strong></p>
+      <ul>
+        <li>Full customer journey mapped: awareness → intent → form → confirmation → reminder → visit → follow-up</li>
+        <li>Each stage annotated: entry points, screens, user actions, friction moments, emotional state</li>
+        <li>Service blueprint produced to connect user-facing flow with reception's operational reality (links H4 to backstage gaps)</li>
+        <li>Heuristic audit against Nielsen's 10 principles + competitive benchmark vs. WeWork, Utopicus, Regus</li>
+        <li>Live co-session with reception + marketing navigating the actual website — friction marked in real time</li>
+        <li><em>Tools: FigJam (journey map + service blueprint), Figma (screen annotations)</em></li>
+      </ul>
+
+      <p><strong>3. Data instrumentation plan</strong></p>
+      <ul>
+        <li>GA4 event plan: 5 funnel events defined, funnel report spec'd to show stage-by-stage drop-off</li>
+        <li>Form analytics: per-field abandonment rate, median completion time, error frequency</li>
+        <li>Behavioural layer: heatmaps to check if CTA is in a cold zone; session recordings to observe real hesitation moments</li>
+        <li>CRM tagging workflow: each visit tagged "attended" / "no-show" → monthly no-show cost calculated per centre</li>
+        <li><em>Tools: GA4 / Mixpanel, Hotjar / Microsoft Clarity, HubSpot / Pipedrive + Zapier/Make</em></li>
+      </ul>
+
+      <p><strong>4. User testing (moderated, 5–8 participants)</strong></p>
+      <ul>
+        <li>Profiles: freelancers, small teams, PAs booking for colleagues</li>
+        <li>Task: book a trial visit on the live website while sharing screen</li>
+        <li>Consistent hesitation moments: <em>"Where do I actually book?"</em> · <em>"Why do they need my budget before I've seen the space?"</em> · <em>"Did it work? I don't see a confirmation."</em></li>
+        <li>Reception interviews surfaced: visitors arriving at the wrong entrance, staff checking spreadsheets manually every morning</li>
+        <li><em>Tools: Maze / Lookback for unmoderated testing; Notion interview guide for internal sessions</em></li>
+      </ul>
+
+      <h2 id="solution">Solution</h2>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Change</th><th>What it does</th><th>Hypothesis tested</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3-field booking form</strong><br><small>Name · email/phone · preferred date. No budget, no contract language, no account creation.</small></td><td>Removes pre-commitment signals. CTA copy: <em>"Come and work a free day."</em></td><td>H1 — A/B test vs. current form</td></tr>
+            <tr><td><strong>Confirmation email (&lt;60s)</strong><br><small>Access instructions, parking/transport, what's included, .ics calendar invite, reschedule link.</small></td><td>Fills the post-booking information gap. First touchpoint that feels like the product.</td><td>H2</td></tr>
+            <tr><td><strong>24h reminder</strong><br><small>3 actions: Confirm / Reschedule / Cancel. Each triggers a CRM status update + reception notification.</small></td><td>Re-engages before no-show. Confirmed → logged. Reschedule → new slot flow. Cancel → slot freed + prevented no-show recorded.</td><td>H3</td></tr>
+            <tr><td><strong>Morning digest (8am)</strong><br><small>Auto-sent to each centre: day's confirmed visits, reschedule requests, no-show risks (reminder sent, no reply).</small></td><td>Eliminates manual spreadsheet check. Flags risks before they become missed visits.</td><td>H4</td></tr>
+            <tr><td><strong>Post-visit follow-up (24h after)</strong><br><small>One question: "How was your day?" + soft link to membership options.</small></td><td>Captures the conversion window between positive experience and enquiry — currently unmanaged.</td><td>New baseline</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="metrics">Metrics framework</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th>Baseline</th><th>Target</th><th>Tool</th></tr></thead>
+          <tbody>
+            <tr><td>Booking completion rate</td><td>Est. 18–25%</td><td class="hi">+20–30% relative</td><td>GA4 funnel</td></tr>
+            <tr><td>No-show rate</td><td>Est. 15–20%</td><td class="hi">&lt;10%</td><td>CRM tags</td></tr>
+            <tr><td>Form field abandonment</td><td>Not tracked</td><td class="hi">Top-2 exit fields identified</td><td>Hotjar form analytics</td></tr>
+            <tr><td>Reminder open rate</td><td>Not tracked</td><td class="hi">60%+</td><td>Email platform</td></tr>
+            <tr><td>Trial → enquiry conversion</td><td>Not tracked</td><td class="hi">Establish baseline</td><td>CRM</td></tr>
+            <tr><td>Staff coordination time</td><td>High / untracked</td><td class="hi">Significant reduction</td><td>Qualitative survey</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>Business case:</strong> 150 trial requests/month per centre × 22% baseline completion × 25% relative lift = ~35 extra confirmed visits/month. At 15% trial-to-enquiry conversion → 5 additional qualified leads per centre per month, zero extra marketing spend. Across 9 centres, the aggregate is meaningful.</div>
+
+      <h2 id="deliverables">Deliverables</h2>
+      <ul class="deliverables-grid">
+        <li>UX audit brief (Notion)</li>
+        <li>Journey map + service blueprint (FigJam)</li>
+        <li>GA4 instrumentation spec</li>
+        <li>Redesigned booking form (Figma)</li>
+        <li>A/B test design (H1)</li>
+        <li>Confirmation + reminder copy templates</li>
+        <li>CRM tagging workflow (Zapier/Make)</li>
+        <li>Morning digest template</li>
+        <li>Post-visit follow-up sequence</li>
+        <li>KPI dashboard spec (Looker Studio)</li>
+      </ul>
+
+      <h2 id="next">Validation plan</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Week</th><th>Action</th><th>Metric to watch</th></tr></thead>
+          <tbody>
+            <tr><td>1–4</td><td>Instrument GA4 + Hotjar. Establish 30-day real baselines.</td><td>Stage-by-stage drop-off rates</td></tr>
+            <tr><td>5</td><td>Launch simplified form at Bernabéu only. A/B vs. another centre.</td><td>Form completion rate (weekly)</td></tr>
+            <tr><td>5</td><td>Deploy confirmation email + 24h reminder.</td><td>Open rate, no-show delta</td></tr>
+            <tr><td>6</td><td>Introduce morning digest at Bernabéu reception.</td><td>Staff qualitative feedback (2-week check-in)</td></tr>
+            <tr><td>7</td><td>Activate post-visit follow-up.</td><td>Trial → enquiry rate at 7 days</td></tr>
+            <tr><td>10</td><td>Pilot vs. non-pilot centre comparison. Build Looker Studio dashboard. Go/no-go on full rollout.</td><td>All KPIs vs. baseline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--on-light-3);"><strong style="color:var(--on-light-2);font-weight:500;">What I'd measure next:</strong> Time-to-membership from first visit · reschedule vs. cancel rate after reminder · trial visitor NPS — to understand whether pre-arrival experience affects in-space perception and downstream conversion.</p>
+
+      <div class="case-nav-footer">
+        <a href="lpg-marketplace.html" class="btn btn-outline-paper">← Previous</a>
+        <a href="project-4.html" class="btn btn-outline-paper">Next →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ESPAÑOL ══════════════════════════════════════════════════ -->
+<div data-lang="es" style="display:none">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects-es" class="back-link">← Proyectos</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-done">Completado</span>
+        <span class="tag tag-dark">Estrategia de Producto</span>
+        <span class="tag tag-dark">UX</span>
+        <span class="tag tag-dark">Conversión</span>
+        <span class="tag tag-dark">Coworking</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Rediseño del Funnel de Reservas<br><em style="font-style:italic;">para un grupo de coworking</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:560px;line-height:1.75;font-weight:300;">
+        Auditoría UX y rediseño del funnel para un operador de coworking con 9 centros. Objetivo: subir la tasa de completado de visitas de prueba y bajar los no-shows por debajo del 10%, sin inversión adicional en marketing.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar">
+      <nav class="case-side-nav" style="margin-top:4px;">
+        <a href="#contexto">Contexto</a>
+        <a href="#problema">Problema e hipótesis</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#solucion">Solución</a>
+        <a href="#metricas-es">Métricas</a>
+        <a href="#entregables-es">Entregables</a>
+        <a href="#siguientes">Plan de validación</a>
+      </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-cell-label">Tasa completado (est.)</div>
+          <div class="metric-cell-value">18–25%</div>
+          <div class="metric-cell-note">Visitantes con intención declarada</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Tasa no-show (est.)</div>
+          <div class="metric-cell-value">15–20%</div>
+          <div class="metric-cell-note">De visitas de prueba confirmadas</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Objetivo piloto</div>
+          <div class="metric-cell-value">+20–30%</div>
+          <div class="metric-cell-note">Mejora relativa en completadas</div>
+        </div>
+      </div>
+
+      <h2 id="contexto">Contexto</h2>
+      <p>La Fábrica Coworking — 9 centros en Madrid y Valencia, más de 9 años operando. Promesa de marca: <em>"cero fricción desde el primer día."</em> Con la apertura del flagship de Bernabéu en el distrito financiero de Madrid, la calidad del proceso digital se convierte en diferenciador competitivo. Este proyecto responde a: ¿refleja el flujo de reserva actual la experiencia sin fricciones que el producto promete?</p>
+
+      <h2 id="problema">Problema e hipótesis</h2>
+      <p>El funnel se rompe en tres puntos predecibles:</p>
+      <ul>
+        <li><strong>35–45%</strong> de los visitantes interesados nunca llegan al formulario — jerarquía de CTAs poco clara, disponibilidad no visible</li>
+        <li><strong>30–40%</strong> de los usuarios que inician el formulario no lo completan — demasiados campos, señales de precompromiso (presupuesto, lenguaje contractual) en el momento equivocado</li>
+        <li><strong>15–20%</strong> de las visitas confirmadas son no-shows — sin recordatorio estructurado, sin reenganche entre la reserva y la llegada</li>
+      </ul>
+      <p>En el lado del personal: recepción consulta manualmente una hoja compartida cada mañana para preparar las visitas del día. Sin resumen automatizado, sin riesgos de no-show marcados.</p>
+
+      <div class="callout" style="margin-top:20px;">
+        <strong>Hipótesis (H1–H4)</strong>
+        <ul style="margin:8px 0 0;padding-left:18px;">
+          <li><strong>H1:</strong> Formulario de 3 campos + sin señales de precompromiso → +20–30% en tasa de completado</li>
+          <li><strong>H2:</strong> Email de confirmación estructurado (acceso + evento de calendario) → tasa de no-show &lt;10%</li>
+          <li><strong>H3:</strong> Recordatorio 24h con 1 toque para confirmar/reprogramar → menos cancelaciones del mismo día</li>
+          <li><strong>H4:</strong> Resumen matutino automatizado para recepción → menos carga de coordinación, mejor primera impresión</li>
+        </ul>
+      </div>
+
+      <h2 id="proceso">Proceso</h2>
+
+      <p><strong>1. Definición de alcance y métricas</strong></p>
+      <ul>
+        <li>Objetivo de negocio traducido a números: tasa de completado 18–25% → 25–32%, no-shows 15–20% → &lt;10%</li>
+        <li>Etapas del funnel definidas: <code>view_location</code> → <code>click_cta</code> → <code>start_form</code> → <code>submit_form</code> → <code>visit_attended</code></li>
+        <li>Coste por no-show estimado: tiempo de staff bloqueado × tarifa horaria × volumen mensual × tasa de no-show → caso de negocio para la urgencia</li>
+        <li>Entrevistas de alineación con stakeholders: ventas, recepción, marketing — para validar el encuadre del problema antes de diseñar nada</li>
+        <li><em>Herramientas: Notion (brief de auditoría), Google Docs (guía de entrevistas)</em></li>
+      </ul>
+
+      <p><strong>2. Mapa del journey y auditoría heurística</strong></p>
+      <ul>
+        <li>Customer journey completo mapeado: awareness → intención → formulario → confirmación → recordatorio → visita → seguimiento</li>
+        <li>Cada fase anotada: puntos de entrada, pantallas, acciones del usuario, momentos de fricción, estado emocional</li>
+        <li>Service blueprint producido para conectar el flujo del usuario con la realidad operativa de recepción (vincula H4 con las carencias del backstage)</li>
+        <li>Auditoría heurística frente a los 10 principios de Nielsen + benchmark competitivo vs. WeWork, Utopicus, Regus</li>
+        <li>Co-sesión en vivo con recepción + marketing navegando la web real — fricción marcada en tiempo real</li>
+        <li><em>Herramientas: FigJam (journey map + service blueprint), Figma (anotaciones de pantalla)</em></li>
+      </ul>
+
+      <p><strong>3. Plan de instrumentación de datos</strong></p>
+      <ul>
+        <li>Plan de eventos GA4: 5 eventos de funnel definidos, spec del informe de embudo para ver abandono por etapa</li>
+        <li>Form analytics: tasa de abandono por campo, tiempo medio de completado, frecuencia de errores</li>
+        <li>Capa de comportamiento: mapas de calor para comprobar si el CTA está en zona fría; grabaciones de sesión para observar momentos de duda reales</li>
+        <li>Flujo de etiquetado en CRM: cada visita marcada "asistió" / "no-show" → coste mensual de no-show calculado por centro</li>
+        <li><em>Herramientas: GA4 / Mixpanel, Hotjar / Microsoft Clarity, HubSpot / Pipedrive + Zapier/Make</em></li>
+      </ul>
+
+      <p><strong>4. User testing (moderado, 5–8 participantes)</strong></p>
+      <ul>
+        <li>Perfiles: freelancers, equipos pequeños, asistentes de dirección reservando espacio para sus equipos</li>
+        <li>Tarea: reservar una visita de prueba en la web real compartiendo pantalla</li>
+        <li>Momentos de duda consistentes: <em>"¿Dónde reservo exactamente?"</em> · <em>"¿Por qué me piden el presupuesto antes de ver el sitio?"</em> · <em>"¿Ha funcionado? No veo confirmación."</em></li>
+        <li>Entrevistas a recepción: visitantes llegando a la entrada equivocada, staff consultando hojas de cálculo manualmente cada mañana</li>
+        <li><em>Herramientas: Maze / Lookback para testing no moderado; guía de entrevista interna en Notion</em></li>
+      </ul>
+
+      <h2 id="solucion">Solución</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Cambio</th><th>Qué resuelve</th><th>Hipótesis</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Formulario de 3 campos</strong><br><small>Nombre · email/teléfono · fecha preferida. Sin presupuesto, sin lenguaje contractual, sin cuenta.</small></td><td>Elimina señales de precompromiso. CTA: <em>"Ven a trabajar un día gratis."</em></td><td>H1 — A/B vs. formulario actual</td></tr>
+            <tr><td><strong>Email de confirmación (&lt;60s)</strong><br><small>Instrucciones de acceso, parking/transporte, qué incluye el día, evento .ics, enlace de reprogramación.</small></td><td>Cierra el vacío de información postreserva. Primer contacto que se siente como el producto.</td><td>H2</td></tr>
+            <tr><td><strong>Recordatorio 24h</strong><br><small>3 acciones: Confirmar / Reprogramar / Cancelar. Cada una actualiza el CRM y notifica a recepción.</small></td><td>Reenganche antes del no-show. Cancelar → slot liberado + no-show evitado registrado.</td><td>H3</td></tr>
+            <tr><td><strong>Resumen matutino (8h)</strong><br><small>Envío automático a cada centro: visitas del día, reprogramaciones, riesgos de no-show marcados.</small></td><td>Elimina la consulta manual de hojas. Anticipa los riesgos antes de que sean visitas perdidas.</td><td>H4</td></tr>
+            <tr><td><strong>Seguimiento postvisita (24h después)</strong><br><small>Una pregunta: "¿Qué tal tu día?" + enlace suave a opciones de membresía.</small></td><td>Captura la ventana de conversión entre experiencia positiva y consulta — actualmente sin gestión.</td><td>Nueva base</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="metricas-es">Marco de métricas</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Métrica</th><th>Base</th><th>Objetivo</th><th>Herramienta</th></tr></thead>
+          <tbody>
+            <tr><td>Tasa de completado de reserva</td><td>Est. 18–25%</td><td class="hi">+20–30% relativo</td><td>Embudo GA4</td></tr>
+            <tr><td>Tasa de no-show</td><td>Est. 15–20%</td><td class="hi">&lt;10%</td><td>Tags en CRM</td></tr>
+            <tr><td>Abandono por campo en formulario</td><td>No medido</td><td class="hi">Top-2 campos de salida identificados</td><td>Hotjar form analytics</td></tr>
+            <tr><td>Tasa de apertura del recordatorio</td><td>No medida</td><td class="hi">60%+</td><td>Plataforma de email</td></tr>
+            <tr><td>Conversión visita → consulta</td><td>No medida</td><td class="hi">Establecer base</td><td>CRM</td></tr>
+            <tr><td>Tiempo de coordinación del staff</td><td>Alto / sin seguimiento</td><td class="hi">Reducción significativa</td><td>Encuesta cualitativa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>Caso de negocio:</strong> 150 solicitudes de visita/mes por centro × base del 22% × mejora relativa del 25% = ~35 visitas confirmadas adicionales/mes. Al 15% de conversión visita→consulta → 5 leads cualificados adicionales por centro al mes, sin gasto extra de marketing. A escala en 9 centros, el impacto es significativo.</div>
+
+      <h2 id="entregables-es">Entregables</h2>
+      <ul class="deliverables-grid">
+        <li>Brief de auditoría UX (Notion)</li>
+        <li>Journey map + service blueprint (FigJam)</li>
+        <li>Spec de instrumentación GA4</li>
+        <li>Formulario rediseñado (Figma)</li>
+        <li>Diseño del test A/B (H1)</li>
+        <li>Plantillas de confirmación y recordatorio</li>
+        <li>Flujo de etiquetado CRM (Zapier/Make)</li>
+        <li>Plantilla de resumen matutino</li>
+        <li>Secuencia de seguimiento postvisita</li>
+        <li>Spec del dashboard de KPIs (Looker Studio)</li>
+      </ul>
+
+      <h2 id="siguientes">Plan de validación</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Semana</th><th>Acción</th><th>Métrica a observar</th></tr></thead>
+          <tbody>
+            <tr><td>1–4</td><td>Instrumentar GA4 + Hotjar. Establecer bases reales en 30 días.</td><td>Abandono por etapa del funnel</td></tr>
+            <tr><td>5</td><td>Lanzar formulario simplificado solo en Bernabéu. A/B vs. otro centro.</td><td>Tasa de completado (semanal)</td></tr>
+            <tr><td>5</td><td>Desplegar confirmación email + recordatorio 24h.</td><td>Tasa de apertura, delta de no-shows</td></tr>
+            <tr><td>6</td><td>Introducir resumen matutino en recepción de Bernabéu.</td><td>Feedback cualitativo del staff (2 semanas)</td></tr>
+            <tr><td>7</td><td>Activar seguimiento postvisita.</td><td>Tasa visita → consulta a 7 días</td></tr>
+            <tr><td>10</td><td>Comparar piloto vs. no-piloto. Dashboard Looker Studio. Go/no-go para rollout completo.</td><td>Todos los KPIs vs. base</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--on-light-3);"><strong style="color:var(--on-light-2);font-weight:500;">Lo que mediría a continuación:</strong> Tiempo hasta membresía desde la primera visita · ratio reprogramación vs. cancelación tras el recordatorio · NPS de visitantes de prueba — para entender si la experiencia previa afecta a la percepción en el espacio y a la conversión final.</p>
+
+      <div class="case-nav-footer">
+        <a href="lpg-marketplace.html" class="btn btn-outline-paper">← Anterior</a>
+        <a href="project-4.html" class="btn btn-outline-paper">Siguiente →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Lucía García-Moreno</span>
+    <div class="footer-links">
+      <a href="mailto:luciagarciamorenog@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</footer>
+<script src="animations.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolarMap · Lucía García-Moreno</title>
+  <meta name="description" content="PolarMap: an AI pipeline that reads a country's daily news, discovers the debates of the day and measures how divided the press is. Evaluated against human labels." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pm-figure { margin: 28px 0 8px; border: 1px solid var(--border); background: var(--white); }
+    .pm-figure .pm-scroll { overflow-x: auto; }
+    .pm-figure svg { display: block; width: 100%; min-width: 560px; height: auto; }
+    .pm-figure figcaption { font-size: 12px; color: var(--on-light-3); padding: 10px 16px; border-top: 1px solid var(--border); }
+    .pm-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); margin: 24px 0; }
+    .pm-quote { padding: 18px 20px; }
+    .pm-quote + .pm-quote { border-left: 1px solid var(--border); }
+    .pm-quote-k { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-light-3); margin-bottom: 8px; }
+    .pm-quote-t { font-family: var(--serif); font-size: 21px; line-height: 1.3; color: var(--on-light); font-style: italic; }
+    .pm-quote-s { font-size: 12px; color: var(--on-light-3); margin-top: 8px; }
+    .pm-verdict { font-weight: 500; white-space: nowrap; }
+    .data-table td.pm-verdict { font-weight: 500; } .data-table td.pm-ok { color: #2E6040; } .data-table td.pm-mid { color: #7A4E1E; } .data-table td.pm-weak { color: #8A2E2E; }
+    @media (max-width: 640px) { .pm-quotes { grid-template-columns: 1fr; } .pm-quote + .pm-quote { border-left: 0; border-top: 1px solid var(--border); } }
+  </style>
+</head>
+<body data-page="projects">
+<div class="cursor"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Lucía García-Moreno</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects" data-anchor="projects" data-i18n="projects">Projects</a></li>
+      <li><a href="index.html#about"    data-anchor="about"    data-i18n="about">About</a></li>
+      <li><a href="index.html#contact"  data-anchor="contact"  data-i18n="contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══ ENGLISH ══════════════════════════════════════════════════ -->
+<div data-lang="en">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects" class="back-link">← Projects</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-early">Live demo</span>
+        <span class="tag tag-dark">LLM pipeline</span>
+        <span class="tag tag-dark">Claude API</span>
+        <span class="tag tag-dark">Python</span>
+        <span class="tag tag-dark">Evaluation</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        PolarMap<br><em style="font-style:italic;">How divided is the press? An AI that reads it all and measures it</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:600px;line-height:1.75;font-weight:300;">
+        Every day the Spanish press publishes thousands of headlines. PolarMap reads all of them, discovers on its own what is being argued about, works out the two sides of each debate and places every outlet between them. I designed the method, built it with AI coding tools and tested it against human judgement.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+        <a href="https://luciagarciamorenog.github.io/polarmap/" target="_blank" rel="noopener" class="btn btn-cream btn-sm">Live demo ↗</a>
+        <a href="https://github.com/luciagarciamorenog/polarmap" target="_blank" rel="noopener" class="btn btn-ghost-dark btn-sm">Code &amp; methodology on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar">
+      <div class="case-meta-label">Role</div>
+      <div class="case-meta-val">Product, methodology, build</div>
+      <div class="case-meta-label">Stack</div>
+      <div class="case-meta-val">Python · Claude API (Sonnet, Haiku, Batch) · GDELT</div>
+      <div class="case-meta-label">Status</div>
+      <div class="case-meta-val">Live on Spain · updated daily</div>
+      <div class="case-sidebar-rule"></div>
+      <nav class="case-side-nav">
+        <a href="#overview">Why</a>
+        <a href="#how">How it works</a>
+        <a href="#evaluation">Does it work?</a>
+        <a href="#next">Next</a>
+      </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-cell-label">Right debate</div>
+          <div class="metric-cell-value">95–97 %</div>
+          <div class="metric-cell-note">vs human and reference labels</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Outlet consistency</div>
+          <div class="metric-cell-value">ρ = 0.89</div>
+          <div class="metric-cell-note">same outlet order on two unrelated debates</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Updated</div>
+          <div class="metric-cell-value">Daily</div>
+          <div class="metric-cell-note">live demo in English and Spanish</div>
+        </div>
+      </div>
+
+      <h2 id="overview">Why</h2>
+      <p>Polarization worries me, and I believe informing people about it is one of the first steps to changing the trend. Most dashboards that claim to measure it measure negativity instead, but an earthquake headline is very negative and not divisive at all. PolarMap answers two concrete questions every day: <strong>what is the press arguing about</strong>, and <strong>is it split into camps</strong> on each argument?</p>
+
+      <h2 id="how">How it works</h2>
+      <ol>
+        <li><strong>Collect.</strong> Every Spanish news article logged by the open GDELT project in 24 hours, with its real headline and lead. Publishers that reserve text-and-data-mining rights are excluded.</li>
+        <li><strong>Find the debates.</strong> Claude reads the day's headlines and proposes the main debates, each defined by two opposing positions. There is no predefined topic list.</li>
+        <li><strong>Assign and score.</strong> Claude assigns each headline to a debate, or to none, and scores its stance between the two sides and the hostility of its language, following a written codebook.</li>
+        <li><strong>Measure.</strong> Python computes ideological and affective polarization and places each outlet on each debate, with uncertainty intervals and tests against chance.</li>
+        <li><strong>Publish.</strong> A static page with the day's debates and each outlet's evolution over time.</li>
+      </ol>
+      <ul>
+        <li><strong>Stance, not sentiment.</strong> The model scores which side a headline takes, not how negative it sounds.</li>
+        <li><strong>Diversity is not polarization.</strong> Opinions spread across a scale are healthy debate. Polarization is clustering into separate camps.</li>
+        <li><strong>Outlets, not single headlines.</strong> One headline can be misread; an outlet's average across many headlines is reliable.</li>
+      </ul>
+
+      <h2 id="evaluation">Does it work?</h2>
+      <p>I evaluated each model output separately, against headlines I labelled myself and a 150-headline reference set labelled with the same codebook.</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>What the model does</th><th>Result</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Assign each headline to its debate</strong></td><td>95–97 % agreement · Cohen's κ 0.93–0.95</td><td class="pm-verdict pm-ok">Reliable</td></tr>
+            <tr><td><strong>Rate hostility of the language</strong></td><td>Spearman ρ 0.62–0.63</td><td class="pm-verdict pm-mid">Usable</td></tr>
+            <tr><td><strong>Stance of a single headline</strong></td><td>ρ 0.33–0.46 · too many headlines put at the centre</td><td class="pm-verdict pm-weak">Weak</td></tr>
+            <tr><td><strong>Stance of an outlet</strong> (average of its headlines)</td><td>Outlets separate far beyond chance and keep their order across debates and months (ρ = 0.89)</td><td class="pm-verdict pm-ok">Consistent</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The weakest link was the stance of a single headline, so I moved the analysis to the outlet level, where errors average out. The reference set was labelled by a stronger model, so it is not fully independent, and my own set is small. I state both limits on purpose.</p>
+
+      <h2 id="next">Next</h2>
+      <ul class="deliverables-grid">
+        <li>Other European countries and languages, for a comparable measure across Europe</li>
+        <li>Benchmark models, including open-weight ones, on accuracy and cost for the scoring step</li>
+        <li>100+ human labels, with a second annotator</li>
+        <li>A Q&amp;A agent (RAG) grounded in PolarMap's data and conflict research such as Amanda Ripley's <em>High Conflict</em>, to help people understand where polarization comes from and how to navigate it</li>
+      </ul>
+      <p>Today's debates are in the <a href="https://luciagarciamorenog.github.io/polarmap/" target="_blank" rel="noopener" style="text-decoration:underline;">live demo</a>. Code, methodology, tests and the full evaluation are on <a href="https://github.com/luciagarciamorenog/polarmap" target="_blank" rel="noopener" style="text-decoration:underline;">GitHub</a>.</p>
+
+      <div class="case-nav-footer">
+        <a href="index.html#projects" class="btn btn-outline-paper">← All projects</a>
+        <a href="lpg-marketplace.html" class="btn btn-outline-paper">Next →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ESPAÑOL ══════════════════════════════════════════════════ -->
+<div data-lang="es" style="display:none">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects-es" class="back-link">← Proyectos</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-early">Demo en vivo</span>
+        <span class="tag tag-dark">Pipeline con LLM</span>
+        <span class="tag tag-dark">API de Claude</span>
+        <span class="tag tag-dark">Python</span>
+        <span class="tag tag-dark">Evaluación</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        PolarMap<br><em style="font-style:italic;">¿Cómo de dividida está la prensa? Una IA que la lee entera y lo mide</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:600px;line-height:1.75;font-weight:300;">
+        Cada día la prensa española publica miles de titulares. PolarMap los lee todos, descubre por sí solo de qué se está discutiendo, define los dos bandos de cada debate y coloca a cada medio entre ellos. Diseñé el método, lo construí con herramientas de programación con IA y lo puse a prueba frente al criterio humano.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+        <a href="https://luciagarciamorenog.github.io/polarmap/?lang=es" target="_blank" rel="noopener" class="btn btn-cream btn-sm">Demo en vivo ↗</a>
+        <a href="https://github.com/luciagarciamorenog/polarmap" target="_blank" rel="noopener" class="btn btn-ghost-dark btn-sm">Código y metodología en GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar">
+      <div class="case-meta-label">Rol</div>
+      <div class="case-meta-val">Producto, metodología, construcción</div>
+      <div class="case-meta-label">Stack</div>
+      <div class="case-meta-val">Python · API de Claude (Sonnet, Haiku, lotes) · GDELT</div>
+      <div class="case-meta-label">Estado</div>
+      <div class="case-meta-val">En marcha en España · se actualiza a diario</div>
+      <div class="case-sidebar-rule"></div>
+      <nav class="case-side-nav">
+        <a href="#overview-es">Por qué</a>
+        <a href="#how-es">Cómo funciona</a>
+        <a href="#evaluation-es">¿Funciona?</a>
+        <a href="#next-es">Siguiente</a>
+      </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-cell-label">Debate correcto</div>
+          <div class="metric-cell-value">95–97 %</div>
+          <div class="metric-cell-note">frente a etiquetas humanas y de referencia</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Consistencia de los medios</div>
+          <div class="metric-cell-value">ρ = 0,89</div>
+          <div class="metric-cell-note">mismo orden de medios en dos debates distintos</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Actualización</div>
+          <div class="metric-cell-value">Diaria</div>
+          <div class="metric-cell-note">demo en vivo en inglés y español</div>
+        </div>
+      </div>
+
+      <h2 id="overview-es">Por qué</h2>
+      <p>La polarización me preocupa, y creo que informar sobre ella es uno de los primeros pasos para cambiar la tendencia. La mayoría de paneles que dicen medirla miden negatividad, pero un titular sobre un terremoto es muy negativo y no divide a nadie. PolarMap responde cada día a dos preguntas concretas: <strong>de qué está discutiendo la prensa</strong> y <strong>si se separa en bandos</strong> en cada discusión.</p>
+
+      <h2 id="how-es">Cómo funciona</h2>
+      <ol>
+        <li><strong>Recoger.</strong> Todas las noticias de medios españoles que registra el proyecto abierto GDELT en 24 horas, con su titular real y su entradilla. Se excluyen los editores que se reservan los derechos de minería de textos.</li>
+        <li><strong>Encontrar los debates.</strong> Claude lee los titulares del día y propone los debates principales, cada uno definido por dos posturas enfrentadas. No hay lista de temas previa.</li>
+        <li><strong>Asignar y puntuar.</strong> Claude asigna cada titular a un debate, o a ninguno, y puntúa su postura entre los dos lados y la hostilidad de su lenguaje, siguiendo un libro de códigos escrito.</li>
+        <li><strong>Medir.</strong> Python calcula la polarización ideológica y la afectiva y sitúa a cada medio en cada debate, con intervalos de incertidumbre y pruebas frente al azar.</li>
+        <li><strong>Publicar.</strong> Una página estática con los debates del día y la evolución de cada medio en el tiempo.</li>
+      </ol>
+      <ul>
+        <li><strong>Postura, no sentimiento.</strong> El modelo puntúa hacia qué lado se inclina un titular, no lo negativo que suena.</li>
+        <li><strong>Diversidad no es polarización.</strong> Opiniones repartidas por toda la escala son debate sano. Polarización es agruparse en bandos separados.</li>
+        <li><strong>Medios, no titulares sueltos.</strong> Un titular se puede malinterpretar; la media de un medio en muchos titulares es fiable.</li>
+      </ul>
+
+      <h2 id="evaluation-es">¿Funciona?</h2>
+      <p>Evalué cada resultado del modelo por separado, frente a titulares que etiqueté yo y un set de referencia de 150 titulares etiquetados con el mismo libro de códigos.</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Qué hace el modelo</th><th>Resultado</th><th>Veredicto</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Asignar cada titular a su debate</strong></td><td>95–97 % de acuerdo · κ de Cohen 0,93–0,95</td><td class="pm-verdict pm-ok">Fiable</td></tr>
+            <tr><td><strong>Puntuar la hostilidad del lenguaje</strong></td><td>ρ de Spearman 0,62–0,63</td><td class="pm-verdict pm-mid">Utilizable</td></tr>
+            <tr><td><strong>Postura de un titular suelto</strong></td><td>ρ 0,33–0,46 · pone demasiados titulares en el centro</td><td class="pm-verdict pm-weak">Débil</td></tr>
+            <tr><td><strong>Postura de un medio</strong> (media de sus titulares)</td><td>Los medios se separan muy por encima del azar y mantienen su orden entre debates y meses (ρ = 0,89)</td><td class="pm-verdict pm-ok">Consistente</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>El eslabón más débil era la postura de un titular suelto, así que llevé el análisis al nivel de medio, donde los errores se compensan. El set de referencia lo etiquetó un modelo más potente, así que no es del todo independiente, y mi set es pequeño. Digo los dos límites a propósito.</p>
+
+      <h2 id="next-es">Siguiente</h2>
+      <ul class="deliverables-grid">
+        <li>Otros países e idiomas europeos, para tener una medida comparable en Europa</li>
+        <li>Comparar modelos, incluidos los de pesos abiertos, en acierto y coste para el paso de puntuación</li>
+        <li>100+ etiquetas humanas, con una segunda persona</li>
+        <li>Un agente de preguntas (RAG) basado en los datos de PolarMap y en la investigación sobre conflicto, como <em>High Conflict</em> de Amanda Ripley, para ayudar a entender de dónde viene la polarización y cómo sobrellevarla</li>
+      </ul>
+      <p>Los debates de hoy están en la <a href="https://luciagarciamorenog.github.io/polarmap/?lang=es" target="_blank" rel="noopener" style="text-decoration:underline;">demo en vivo</a>. El código, la metodología, los tests y la evaluación completa están en <a href="https://github.com/luciagarciamorenog/polarmap" target="_blank" rel="noopener" style="text-decoration:underline;">GitHub</a>.</p>
+
+      <div class="case-nav-footer">
+        <a href="index.html#projects-es" class="btn btn-outline-paper">← Todos los proyectos</a>
+        <a href="lpg-marketplace.html" class="btn btn-outline-paper">Siguiente →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Lucía García-Moreno</span>
+    <div class="footer-links">
+      <a href="mailto:luciagarciamorenog@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</footer>
+<script src="animations.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

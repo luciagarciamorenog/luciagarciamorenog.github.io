@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Mix Decision Tool · Lucía García-Moreno</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="projects">
+<div class="cursor"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Lucía García-Moreno</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects" data-anchor="projects" data-i18n="projects">Projects</a></li>
+      <li><a href="index.html#about"    data-anchor="about"    data-i18n="about">About</a></li>
+      <li><a href="index.html#contact"  data-anchor="contact"  data-i18n="contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══ ENGLISH ══════════════════════════════════════════════════ -->
+<div data-lang="en">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects" class="back-link">← Projects</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-early">In progress</span>
+        <span class="tag tag-dark">Product Strategy</span>
+        <span class="tag tag-dark">Decision Systems</span>
+        <span class="tag tag-dark">Analytics</span>
+        <span class="tag tag-dark">Agri-business</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Crop Mix Decision Tool<br><em style="font-style:italic;">for a Family Farm</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:560px;line-height:1.75;font-weight:300;">
+        A structured decision model to determine which crops to grow each season — balancing a fixed water allocation, land quality tiers, yield uncertainty, and price volatility to maximize net margin per cubic meter of water.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar">
+      <nav class="case-side-nav" style="margin-top:4px;">
+        <a href="#context-p4">Context &amp; problem</a>
+        <a href="#research-p4">Research inputs</a>
+        <a href="#insight-p4">Key insight</a>
+        <a href="#model">The model</a>
+        <a href="#mvp-p4">MVP design</a>
+        <a href="#metrics-p4">Metrics</a>
+        <a href="#deliverables-p4">Deliverables</a>
+        <a href="#next-p4">Next steps</a>
+      </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-cell-label">Binding constraint</div>
+          <div class="metric-cell-value">Water</div>
+          <div class="metric-cell-note">Fixed annual allocation from irrigation community</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">MVP format</div>
+          <div class="metric-cell-value">Google Sheets</div>
+          <div class="metric-cell-note">5-tab decision model</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Key output metric</div>
+          <div class="metric-cell-value">€/m³</div>
+          <div class="metric-cell-note">Net margin per cubic meter of water</div>
+        </div>
+      </div>
+
+      <h2 id="context-p4">Context &amp; problem</h2>
+      <p>Personal project developed for my family's agricultural holding in Spain — several hectares, mixed crops, fixed annual water allocation from the local irrigation community. Currently, seasonal planting decisions are made informally: walking the fields, referencing past practice, checking prices at sale time. There is no model that integrates the four dimensions that actually drive profitability:</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Dimension</th><th>Current state</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Land</strong></td><td>Allocated by walking the fields</td><td>Fields differ in soil quality, irrigation access, and crop suitability — not all hectares are equivalent</td></tr>
+            <tr><td><strong>Water</strong></td><td>Tracked on paper</td><td>Allocation is fixed and cannot be exceeded. Under-using it is also wasteful. Water is the real constraint.</td></tr>
+            <tr><td><strong>Yield</strong></td><td>Based on memory and experience</td><td>Varies with weather, pests, timing. A static average is systematically wrong in bad years.</td></tr>
+            <tr><td><strong>Price</strong></td><td>Checked informally at sale time</td><td>Commodity prices shift seasonally and year-to-year. Last season's best crop may be oversupplied this season.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>Starting question:</strong> Given fixed land, a capped water budget, variable yields, and fluctuating prices — what crop mix maximizes net margin per season? And how do we stress-test that answer against bad-year scenarios?</div>
+
+      <h2 id="research-p4">Research inputs</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Data type</th><th>Source</th><th>What it feeds</th></tr></thead>
+          <tbody>
+            <tr><td>Water requirements (m³/ha per crop)</td><td>Regional agricultural extension office</td><td>Water constraint calculation per crop option</td></tr>
+            <tr><td>Yield ranges (kg/ha — low / base / high)</td><td>Extension office + 5 years of farm records</td><td>Scenario modelling: pessimistic / base / optimistic</td></tr>
+            <tr><td>Input costs (€/ha)</td><td>Farm records: seed, fertilizer, labour, machinery</td><td>Net margin calculation per crop</td></tr>
+            <tr><td>Land quality classification</td><td>Field-by-field assessment (3 tiers: high / medium / restricted)</td><td>Crop-to-field matching in the model</td></tr>
+            <tr><td>Historical sale prices (€/kg)</td><td>5 years of farm sales + local cooperative publications</td><td>Seasonal price patterns and scenario ranges</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="insight-p4">Key insight</h2>
+      <div class="callout"><strong>Water, not land, is the binding constraint.</strong> The farm has more plantable hectares than its annual water allocation can support at full production. This reframes the optimization: the question isn't "what to grow per hectare" — it's "how to allocate water across crops to maximize net margin per cubic meter." €/m³ becomes the primary efficiency metric, not €/ha.</div>
+
+      <h2 id="model">The model: inputs → outputs</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Inputs (per crop option)</th><th>Outputs</th></tr></thead>
+          <tbody>
+            <tr><td>Hectares available by field quality tier</td><td>Net margin per hectare</td></tr>
+            <tr><td>Water requirement (m³/ha)</td><td><strong>Net margin per m³ of water</strong> — key ranking metric</td></tr>
+            <tr><td>Expected yield (kg/ha) — low / base / high</td><td>Total water consumption for a given mix</td></tr>
+            <tr><td>Expected sale price (€/kg) — low / base / high</td><td>Scenario comparison: pessimistic / base / optimistic</td></tr>
+            <tr><td>Input cost (€/ha)</td><td>Recommended crop mix + water budget utilization</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The model is not a full linear program. It is a structured comparison that surfaces the best options under constraints, with scenario toggles so the operator can stress-test assumptions. Designed for transparency: every formula is visible, every cell is overridable. A visible formula is more trustworthy than an algorithmic recommendation.</p>
+
+      <h2 id="mvp-p4">MVP: 5-tab Google Sheets workbook</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Tab</th><th>What it contains</th><th>Design decision</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1 · Inputs</strong></td><td>One row per crop. Editable cells for agronomic + price parameters. Locked formula cells for derived values.</td><td>Single source of truth. Edit here, everything updates downstream.</td></tr>
+            <tr><td><strong>2 · Constraints</strong></td><td>Total land by field tier · total water allocation · min/max hectares per crop (rotation rules).</td><td>Makes limits explicit and visible — prevents solutions that look good on paper but exceed real capacity.</td></tr>
+            <tr><td><strong>3 · Scenario selector</strong></td><td>Toggle: pessimistic / base / optimistic for yield and price. Updates all calculations automatically.</td><td>Forces the operator to think in ranges, not point estimates. Bad-year planning built in by default.</td></tr>
+            <tr><td><strong>4 · Comparison view</strong></td><td>Ranked list by net margin per m³. Conditional formatting flags top options and water overruns.</td><td>Answer is visible in one view. No interpretation required.</td></tr>
+            <tr><td><strong>5 · Summary dashboard</strong></td><td>Recommended allocation · projected revenue / cost / net margin · water budget utilization %.</td><td>One-page output for the planning session. Print-ready.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="metrics-p4">Metrics framework</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th>Current state</th><th>Target</th><th>How to measure</th></tr></thead>
+          <tbody>
+            <tr><td>Net margin per m³ of water</td><td class="hi">Unknown — never calculated</td><td>Computed for all crops before planting decision</td><td>Model output, updated each season</td></tr>
+            <tr><td>Water budget utilization</td><td class="hi">Tracked on paper, informal</td><td>95–100% of annual allocation</td><td>Model constraint check</td></tr>
+            <tr><td>Scenario coverage</td><td class="hi">0 — decisions based on intuition</td><td>3 scenarios stress-tested per season</td><td>Pessimistic / base / optimistic toggle used</td></tr>
+            <tr><td>Planning session time</td><td class="hi">Days of informal discussion</td><td>Single structured session with model</td><td>Qualitative, season-over-season</td></tr>
+            <tr><td>Actual vs. modelled margin</td><td class="hi">No comparison ever made</td><td>Within 15% of base scenario</td><td>Post-harvest actuals vs. model output</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="deliverables-p4">Deliverables</h2>
+      <ul class="deliverables-grid">
+        <li>Agronomic inputs sheet</li>
+        <li>Constraint configuration tab</li>
+        <li>Scenario toggle logic</li>
+        <li>Crop ranking comparison view</li>
+        <li>Season summary dashboard</li>
+        <li>Post-harvest actuals tracker</li>
+      </ul>
+
+      <h2 id="next-p4">Next steps</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Step</th><th>Action</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Finalize water requirement data for all candidate crops with local extension office</td><td>Complete inputs sheet</td></tr>
+            <tr><td>2</td><td>Back-test model with last season's actuals — validate margin calculations before relying on them</td><td>Calibrated assumptions</td></tr>
+            <tr><td>3</td><td>Run first live planning session before next planting window</td><td>First model-driven crop mix decision</td></tr>
+            <tr><td>4</td><td>Post-harvest: compare actual results vs. model output · recalibrate yield and price ranges</td><td>Model accuracy improves season over season</td></tr>
+            <tr><td>5 (later)</td><td>Evaluate whether a simple web interface adds enough accessibility to justify the build — or whether Sheets is sufficient</td><td>Go / no-go on tech investment</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--on-light-3);"><strong style="color:var(--on-light-2);font-weight:500;">What this project is really about:</strong> Making a decision process legible. The farm already has the knowledge to make good decisions — the model surfaces it, structures it, and makes it repeatable. The PM skill here isn't optimization; it's knowing what to formalize and what to leave flexible.</p>
+
+      <div class="case-nav-footer">
+        <a href="project-1.html" class="btn btn-outline-paper">← Previous</a>
+        <a href="index.html#projects" class="btn btn-outline-paper">All projects</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ESPAÑOL ══════════════════════════════════════════════════ -->
+<div data-lang="es" style="display:none">
+<div class="page">
+  <div class="page-hero-dark">
+    <div class="container">
+      <a href="index.html#projects-es" class="back-link">← Proyectos</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <span class="status status-early">En progreso</span>
+        <span class="tag tag-dark">Estrategia de Producto</span>
+        <span class="tag tag-dark">Sistemas de Decisión</span>
+        <span class="tag tag-dark">Analítica</span>
+        <span class="tag tag-dark">Agroempresarial</span>
+      </div>
+      <h1 style="font-family:var(--serif);font-size:clamp(32px,5vw,60px);font-weight:300;color:var(--on-dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px;">
+        Herramienta de Decisión<br><em style="font-style:italic;">de Cultivos para una Finca Familiar</em>
+      </h1>
+      <p style="font-size:16px;color:var(--on-dark-2);max-width:560px;line-height:1.75;font-weight:300;">
+        Un modelo de decisión estructurado para determinar qué cultivos plantar cada temporada — equilibrando una dotación de agua fija, niveles de calidad del terreno, incertidumbre en los rendimientos y volatilidad de precios, para maximizar el margen neto por metro cúbico de agua.
+      </p>
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-sidebar">
+      <nav class="case-side-nav" style="margin-top:4px;">
+        <a href="#contexto-p4">Contexto y problema</a>
+        <a href="#investigacion-p4">Datos de investigación</a>
+        <a href="#insight-p4es">Insight clave</a>
+        <a href="#modelo">El modelo</a>
+        <a href="#mvp-p4es">Diseño del MVP</a>
+        <a href="#metricas-p4">Métricas</a>
+        <a href="#entregables-p4">Entregables</a>
+        <a href="#siguientes-p4">Próximos pasos</a>
+      </nav>
+    </aside>
+    <div class="case-content">
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-cell-label">Restricción vinculante</div>
+          <div class="metric-cell-value">Agua</div>
+          <div class="metric-cell-note">Dotación anual fija de la comunidad de regantes</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Formato MVP</div>
+          <div class="metric-cell-value">Google Sheets</div>
+          <div class="metric-cell-note">Modelo de decisión de 5 pestañas</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-cell-label">Métrica de salida clave</div>
+          <div class="metric-cell-value">€/m³</div>
+          <div class="metric-cell-note">Margen neto por metro cúbico de agua</div>
+        </div>
+      </div>
+
+      <h2 id="contexto-p4">Contexto y problema</h2>
+      <p>Proyecto personal desarrollado para la finca agrícola familiar en España — varios hectáreas, cultivos mixtos, dotación anual fija de agua de la comunidad de regantes local. Actualmente, las decisiones de siembra se toman de forma informal: recorriendo los campos, consultando la práctica pasada, revisando precios en el momento de la venta. No existe ningún modelo que integre las cuatro dimensiones que realmente determinan la rentabilidad:</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Dimensión</th><th>Estado actual</th><th>Por qué importa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Terreno</strong></td><td>Asignado recorriendo los campos</td><td>Los campos difieren en calidad del suelo, acceso al riego y aptitud para cultivos — no todos los hectáreas son equivalentes</td></tr>
+            <tr><td><strong>Agua</strong></td><td>Registrada en papel</td><td>La dotación es fija y no se puede superar. Desaprovecharla también es un problema. El agua es la restricción real.</td></tr>
+            <tr><td><strong>Rendimiento</strong></td><td>Basado en memoria y experiencia</td><td>Varía con la climatología, las plagas y el momento de la siembra. Un promedio estático es sistemáticamente erróneo en años malos.</td></tr>
+            <tr><td><strong>Precio</strong></td><td>Consultado informalmente al vender</td><td>Los precios de los productos agrícolas varían estacionalmente y de año en año. El mejor cultivo de la temporada pasada puede estar sobreofertado esta temporada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>Pregunta de partida:</strong> Dado un terreno fijo, una dotación de agua limitada, rendimientos variables y precios fluctuantes — ¿qué combinación de cultivos maximiza el margen neto por temporada? ¿Y cómo sometemos esa respuesta a prueba de estrés en escenarios de año malo?</div>
+
+      <h2 id="investigacion-p4">Datos de investigación</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Tipo de dato</th><th>Fuente</th><th>Para qué se usa</th></tr></thead>
+          <tbody>
+            <tr><td>Necesidades de agua (m³/ha por cultivo)</td><td>Oficina comarcal de extensión agraria</td><td>Cálculo de la restricción de agua por opción de cultivo</td></tr>
+            <tr><td>Rangos de rendimiento (kg/ha — bajo / base / alto)</td><td>Extensión agraria + 5 años de registros de la finca</td><td>Modelado de escenarios: pesimista / base / optimista</td></tr>
+            <tr><td>Costes de producción (€/ha)</td><td>Registros de la finca: semilla, fertilizante, mano de obra, maquinaria</td><td>Cálculo del margen neto por cultivo</td></tr>
+            <tr><td>Clasificación de calidad del terreno</td><td>Evaluación campo a campo (3 niveles: alto / medio / restringido)</td><td>Asignación cultivo-campo en el modelo</td></tr>
+            <tr><td>Precios históricos de venta (€/kg)</td><td>5 años de ventas de la finca + publicaciones de la cooperativa local</td><td>Patrones de precios estacionales y rangos de escenario</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="insight-p4es">Insight clave</h2>
+      <div class="callout"><strong>El agua, no el terreno, es la restricción vinculante.</strong> La finca tiene más hectáreas plantables de las que su dotación anual puede sostener a plena producción. Esto reformula la optimización: la pregunta no es "qué plantar por hectárea" — sino "cómo asignar agua entre cultivos para maximizar el margen neto por metro cúbico". €/m³ pasa a ser la métrica de eficiencia principal, no €/ha.</div>
+
+      <h2 id="modelo">El modelo: entradas → salidas</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Entradas (por opción de cultivo)</th><th>Salidas</th></tr></thead>
+          <tbody>
+            <tr><td>Hectáreas disponibles por nivel de calidad del campo</td><td>Margen neto por hectárea</td></tr>
+            <tr><td>Necesidad de agua (m³/ha)</td><td><strong>Margen neto por m³ de agua</strong> — métrica de clasificación principal</td></tr>
+            <tr><td>Rendimiento esperado (kg/ha) — bajo / base / alto</td><td>Consumo total de agua para una mezcla dada</td></tr>
+            <tr><td>Precio de venta esperado (€/kg) — bajo / base / alto</td><td>Comparación de escenarios: pesimista / base / optimista</td></tr>
+            <tr><td>Coste de producción (€/ha)</td><td>Mezcla de cultivos recomendada + utilización del presupuesto de agua</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>El modelo no es un programa lineal completo. Es una comparación estructurada que muestra las mejores opciones bajo restricciones, con toggles de escenarios para que el operador someta los supuestos a prueba de estrés. Diseñado para la transparencia: toda fórmula es visible, toda celda es modificable. Una fórmula visible genera más confianza que una recomendación algorítmica.</p>
+
+      <h2 id="mvp-p4es">MVP: libro de Google Sheets de 5 pestañas</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Pestaña</th><th>Qué contiene</th><th>Decisión de diseño</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1 · Entradas</strong></td><td>Una fila por cultivo. Celdas editables para parámetros agronómicos y de precio. Celdas de fórmula bloqueadas para valores derivados.</td><td>Fuente única de verdad. Editar aquí actualiza todo lo demás.</td></tr>
+            <tr><td><strong>2 · Restricciones</strong></td><td>Terreno total por nivel · dotación total de agua · mín/máx hectáreas por cultivo (reglas de rotación).</td><td>Hace los límites explícitos y visibles — evita soluciones que parecen buenas en papel pero superan la capacidad real.</td></tr>
+            <tr><td><strong>3 · Selector de escenario</strong></td><td>Toggle: pesimista / base / optimista para rendimiento y precio. Actualiza todos los cálculos automáticamente.</td><td>Obliga a pensar en rangos, no en estimaciones puntuales. La planificación del año malo está incorporada por defecto.</td></tr>
+            <tr><td><strong>4 · Vista comparativa</strong></td><td>Lista clasificada por margen neto por m³. Formato condicional marca las mejores opciones y los excesos de agua.</td><td>La respuesta es visible en una sola vista. Sin interpretación adicional.</td></tr>
+            <tr><td><strong>5 · Panel de resumen</strong></td><td>Asignación recomendada · ingresos / coste / margen neto proyectados · utilización del presupuesto de agua en %.</td><td>Resultado en una página para la sesión de planificación. Listo para imprimir.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="metricas-p4">Marco de métricas</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Métrica</th><th>Estado actual</th><th>Objetivo</th><th>Cómo medir</th></tr></thead>
+          <tbody>
+            <tr><td>Margen neto por m³ de agua</td><td class="hi">Desconocido — nunca calculado</td><td>Calculado para todos los cultivos antes de la decisión de siembra</td><td>Salida del modelo, actualizada cada temporada</td></tr>
+            <tr><td>Utilización del presupuesto de agua</td><td class="hi">Registrada en papel, informal</td><td>95–100% de la dotación anual</td><td>Verificación de restricción en el modelo</td></tr>
+            <tr><td>Cobertura de escenarios</td><td class="hi">0 — decisiones basadas en intuición</td><td>3 escenarios probados por temporada</td><td>Toggle pesimista / base / optimista usado</td></tr>
+            <tr><td>Tiempo de planificación</td><td class="hi">Días de debate informal</td><td>Una sesión estructurada con el modelo</td><td>Cualitativo, comparado temporada a temporada</td></tr>
+            <tr><td>Margen real vs. modelado</td><td class="hi">Sin comparación hecha nunca</td><td>Dentro del 15% del escenario base</td><td>Reales post-cosecha vs. salida del modelo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="entregables-p4">Entregables</h2>
+      <ul class="deliverables-grid">
+        <li>Hoja de entradas agronómicas</li>
+        <li>Pestaña de configuración de restricciones</li>
+        <li>Lógica de toggle de escenarios</li>
+        <li>Vista de comparación de cultivos</li>
+        <li>Panel de resumen de temporada</li>
+        <li>Tracker de reales post-cosecha</li>
+      </ul>
+
+      <h2 id="siguientes-p4">Próximos pasos</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Paso</th><th>Acción</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Finalizar datos de necesidades de agua para todos los cultivos candidatos con la extensión agraria local</td><td>Hoja de entradas completa</td></tr>
+            <tr><td>2</td><td>Back-test del modelo con los reales de la última temporada — validar los cálculos de margen antes de fiarse de ellos</td><td>Supuestos calibrados</td></tr>
+            <tr><td>3</td><td>Ejecutar la primera sesión de planificación en vivo antes de la próxima ventana de siembra</td><td>Primera decisión de mezcla de cultivos basada en el modelo</td></tr>
+            <tr><td>4</td><td>Post-cosecha: comparar resultados reales vs. salida del modelo · recalibrar rangos de rendimiento y precio</td><td>La precisión del modelo mejora temporada a temporada</td></tr>
+            <tr><td>5 (más adelante)</td><td>Evaluar si una interfaz web simple añade suficiente accesibilidad para justificar la construcción — o si Sheets es suficiente</td><td>Go / no-go sobre inversión en tecnología</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--on-light-3);"><strong style="color:var(--on-light-2);font-weight:500;">De qué trata realmente este proyecto:</strong> Hacer legible un proceso de decisión. La finca ya tiene el conocimiento para tomar buenas decisiones — el modelo lo saca a la superficie, lo estructura y lo hace repetible. La habilidad de PM aquí no es la optimización; es saber qué formalizar y qué dejar flexible.</p>
+
+      <div class="case-nav-footer">
+        <a href="project-1.html" class="btn btn-outline-paper">← Anterior</a>
+        <a href="index.html#projects-es" class="btn btn-outline-paper">Todos los proyectos</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Lucía García-Moreno</span>
+    <div class="footer-links">
+      <a href="mailto:luciagarciamorenog@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/luciagmg" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv/Lucia_Garcia-Moreno_CV_G.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</footer>
+<script src="animations.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
